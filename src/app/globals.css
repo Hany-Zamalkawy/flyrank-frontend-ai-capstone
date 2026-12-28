@@ -86,10 +86,89 @@ body {
   animation: chat-enter 200ms ease-out both;
 }
 
+/* FE-AA1: Buttons with a Brain — compositor-only (transform + opacity) motion system */
+:root {
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-duration-press: 120ms;
+  --motion-duration-swap: 200ms;
+  --motion-duration-shake: 360ms;
+}
+
+.brain-btn {
+  transition:
+    transform var(--motion-duration-press) var(--motion-ease-out),
+    background-color var(--motion-duration-swap) ease,
+    border-color var(--motion-duration-swap) ease,
+    color var(--motion-duration-swap) ease,
+    opacity var(--motion-duration-swap) ease;
+}
+
+.brain-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.brain-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.brain-btn-slot {
+  grid-area: 1 / 1;
+  transition:
+    transform var(--motion-duration-swap) var(--motion-ease-out),
+    opacity var(--motion-duration-swap) ease;
+}
+
+.brain-btn-slot[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.brain-btn-slot[data-active="false"] {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  pointer-events: none;
+}
+
+@keyframes brain-btn-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  88% {
+    transform: translateX(2px);
+  }
+}
+
+.brain-btn-shake {
+  animation: brain-btn-shake var(--motion-duration-shake) var(--motion-ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chat-message-enter,
   .thinking-dot,
-  .tool-state-morph {
+  .tool-state-morph,
+  .brain-btn-shake {
     animation: none;
+  }
+
+  .brain-btn,
+  .brain-btn-slot {
+    transition-duration: 1ms;
+  }
+
+  .brain-btn:hover:not(:disabled),
+  .brain-btn:active:not(:disabled),
+  .brain-btn-slot[data-active="false"] {
+    transform: none;
   }
 }

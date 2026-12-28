@@ -14,6 +14,12 @@ const SPEC_SCREENS = [
     mode: "Client Interactive",
   },
   {
+    href: "/buttons",
+    title: "Buttons with a Brain",
+    description: "Compositor-only motion & state button system with live simulator (FE-AA1).",
+    mode: "Client Interactive",
+  },
+  {
     href: "/books",
     title: "Discover Books",
     description: "Browse curated titles and search Open Library live.",

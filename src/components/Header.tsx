@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/books", label: "Discover" },
   { href: "/chat", label: "AI Chat" },
   { href: "/playground", label: "Playground" },
+  { href: "/buttons", label: "Buttons" },
   { href: "/favorites", label: "Reading List" },
   { href: "/settings", label: "Settings" },
   { href: "/health", label: "Health" },
