@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { Header } from "@/components/Header";
+import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FlyRank AI Capstone",
-  description: "Frontend AI Engineering capstone workspace",
+  title: "BookShelf — FlyRank AI Capstone",
+  description: "MVVM React book discovery and reading list application built with AI assistance.",
 };
 
 export default function RootLayout({
@@ -13,7 +15,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        <AuthProvider>
+          <Header />
+          {children}
+        </AuthProvider>
+      </body>
     </html>
   );
 }
