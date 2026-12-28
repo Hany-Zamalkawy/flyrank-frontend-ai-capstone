@@ -17,3 +17,4 @@ This directory organizes every internship week and assignment in the **FlyRank A
 | [week-07-a11y-perf-audit/](week-07-a11y-perf-audit/README.md) | `FE-10` | Accessibility & performance audit | Build (polish) | ✅ Fixes & `AUDIT.md` ready |
 | [week-07-3d-web-experience/](week-07-3d-web-experience/README.md) | `FE-AA2` | Interactive 3D Book Configurator | Build+ | ✅ Completed |
 | [week-07-shader-hero/](week-07-shader-hero/README.md) | `Shader` | Custom GLSL Aurora Hero on `/` | Build+ | ✅ Completed |
+| [week-08-production-readme/](week-08-production-readme/README.md) | `FE-11` | Production deployment & final README (Checkpoint 2) | Submit | ✅ Code & README ready |
