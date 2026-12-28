@@ -12,6 +12,7 @@ All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping t
 | **Week 2** | [`week-02-workflow-drill/`](weeks/week-02-workflow-drill/README.md) | `FE-03` | The AI-assisted workflow drill | Foundations | [WORKFLOW.md](WORKFLOW.md) · [Updated Rules (`CLAUDE.md`)](CLAUDE.md#project-specific-rules-learned-from-fe-03) · [`feat/settings-vague`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-vague) · [`feat/settings-structured`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-structured) · [Branch Diff](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/compare/feat/settings-vague...feat/settings-structured) | ✅ Completed |
 | **React Session** | [`react-session-bookshelf/`](weeks/react-session-bookshelf/README.md) | `Session` | BookShelf — MVVM React App with AI (inspired by mentor Ishak's MovieApp) | Applied Build | [AI_PROCESS.md](AI_PROCESS.md) · [`feat/bookshelf-mvvm`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/bookshelf-mvvm) · Routes: `/books`, `/favorites`, `/auth` | ✅ Completed |
 | **Week 3** | [`week-03-deployed-skeleton/`](weeks/week-03-deployed-skeleton/README.md) | `FE-04` | Capstone skeleton, deployed | Foundations | Routes: `/`, `/books`, `/books/[id]`, `/favorites`, `/auth`, `/settings`, `/health`, `/api/health` · [`.env.example`](.env.example) · Design tokens in [`src/app/globals.css`](src/app/globals.css) | 🟡 Ready for Vercel connect |
+| **Week 4** | [`week-04-streaming-chat/`](weeks/week-04-streaming-chat/README.md) | `FE-06` | Streaming AI chat interface | Build (core) | [`/chat`](src/app/chat/page.tsx) · [`POST /api/chat`](src/app/api/chat/route.ts) · [`src/lib/ai/config.ts`](src/lib/ai/config.ts) · [`ChatInterface.tsx`](src/components/chat/ChatInterface.tsx) | ✅ Completed |
 
 ## Deployment (Vercel)
 
@@ -26,6 +27,7 @@ All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping t
 - **Language:** TypeScript (strict mode)
 - **Styling:** Tailwind CSS v4 + `@theme` design tokens
 - **Architecture:** MVVM (`*Model`, `use*ViewModel`, `*View`) + Service Layer + React Context
+- **AI SDK:** Vercel AI SDK (`ai`, `@ai-sdk/react`, `@ai-sdk/anthropic`) with server-only `ANTHROPIC_API_KEY` and demo streaming fallback
 - **Validation:** Zod
 - **Testing:** Vitest & React Testing Library
 - **AI Toolchain:** Cursor IDE / Claude Code CLI
@@ -48,6 +50,7 @@ npm run dev
 
 Visit:
 - `http://localhost:3000` — Capstone hub (all routed screens)
+- `http://localhost:3000/chat` — Streaming AI Reading Concierge (`FE-06`)
 - `http://localhost:3000/books` — BookShelf discovery & live search
 - `http://localhost:3000/books/clean-code` — Book detail placeholder (`Server Component`)
 - `http://localhost:3000/favorites` — Protected reading list
@@ -128,7 +131,8 @@ npm run build       # Production Next.js build
     ├── react-session-bookshelf/
     ├── week-01-setup/
     ├── week-02-workflow-drill/
-    └── week-03-deployed-skeleton/
+    ├── week-03-deployed-skeleton/
+    └── week-04-streaming-chat/
 ```
 
 > The FE-03 settings form comparison branches (`feat/settings-vague` and `feat/settings-structured`) remain separate for direct review.
