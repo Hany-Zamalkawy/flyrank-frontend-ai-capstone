@@ -15,6 +15,7 @@ All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping t
 | **Week 4** | [`week-04-streaming-chat/`](weeks/week-04-streaming-chat/README.md) | `FE-06` | Streaming AI chat interface | Build (core) | [`/chat`](src/app/chat/page.tsx) · [`POST /api/chat`](src/app/api/chat/route.ts) · [`src/lib/ai/config.ts`](src/lib/ai/config.ts) · [`ChatInterface.tsx`](src/components/chat/ChatInterface.tsx) | ✅ Completed |
 | **Week 4** | [`week-04-accessible-components/`](weeks/week-04-accessible-components/README.md) | `FE-05` | Accessible component fundamentals | Foundations | [`playground/`](playground/) · [`playground/NOTES.md`](playground/NOTES.md) · [`/playground`](src/app/playground/page.tsx) | ✅ Completed |
 | **Week 5** | [`week-05-tools-structured-ui/`](weeks/week-05-tools-structured-ui/README.md) | `FE-07` | Tool results and structured output in UI | Build (core) | [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) · [`ToolResultCard.tsx`](src/components/chat/ToolResultCard.tsx) · Live at [`/chat`](src/app/chat/page.tsx) | ✅ Completed |
+| **Week 5** | [`week-05-error-empty-edge-cases/`](weeks/week-05-error-empty-edge-cases/README.md) | `FE-08` | Error states, empty states, edge cases (Checkpoint 1) | Build (core) | [`FAILURE_MATRIX.md`](weeks/week-05-error-empty-edge-cases/FAILURE_MATRIX.md) · [`error.tsx`](src/app/error.tsx) · [`loading.tsx`](src/app/chat/loading.tsx) · Sabotage tests | ✅ Completed |
 
 ## Deployment (Vercel)
 
@@ -176,6 +177,7 @@ Defined in [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) with Zod schemas (`.desc
     ├── week-03-deployed-skeleton/
     ├── week-04-accessible-components/
     ├── week-04-streaming-chat/
+    ├── week-05-error-empty-edge-cases/
     └── week-05-tools-structured-ui/
 ```
 

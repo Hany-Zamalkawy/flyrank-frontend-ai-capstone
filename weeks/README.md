@@ -11,3 +11,4 @@ This directory organizes every internship week and assignment in the **FlyRank A
 | [week-04-streaming-chat/](week-04-streaming-chat/README.md) | `FE-06` | Streaming AI chat interface | Build (core) | ✅ Completed |
 | [week-04-accessible-components/](week-04-accessible-components/README.md) | `FE-05` | Accessible component fundamentals | Foundations | ✅ Completed |
 | [week-05-tools-structured-ui/](week-05-tools-structured-ui/README.md) | `FE-07` | Tool results and structured output in UI | Build (core) | ✅ Completed |
+| [week-05-error-empty-edge-cases/](week-05-error-empty-edge-cases/README.md) | `FE-08` | Error states, empty states, edge cases (Checkpoint 1) | Build (core) | ✅ Completed |
