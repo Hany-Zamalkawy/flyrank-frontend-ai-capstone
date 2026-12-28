@@ -4,12 +4,14 @@ Capstone repository for the **FlyRank AI Frontend AI Engineering** track.
 
 ## Weekly Assignments
 
-| Week | Code | Assignment | Phase | Deliverables / Links | Status |
-| --- | --- | --- | --- | --- | --- |
-| **Week 1** | `FE-01` | Environment and AI toolchain | Setup | [README.md](README.md) · [CLAUDE.md](CLAUDE.md) · [LICENSE](LICENSE) · [`.gitignore`](.gitignore) | ✅ Completed |
-| **Week 2** | `FE-03` | The AI-assisted workflow drill | Foundations | [WORKFLOW.md](WORKFLOW.md) · [Updated Rules (`CLAUDE.md`)](CLAUDE.md#project-specific-rules-learned-from-fe-03) · [`feat/settings-vague`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-vague) · [`feat/settings-structured`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-structured) · [Branch Diff](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/compare/feat/settings-vague...feat/settings-structured) | ✅ Completed |
-| **React Session** | `Session` | BookShelf — MVVM React App with AI (inspired by mentor Ishak's MovieApp) | Applied Build | [AI_PROCESS.md](AI_PROCESS.md) · [`feat/bookshelf-mvvm`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/bookshelf-mvvm) · Routes: `/books`, `/favorites`, `/auth` | ✅ Completed |
-| **Week 3** | `FE-04` | Capstone skeleton, deployed | Foundations | Routes: `/`, `/books`, `/books/[id]`, `/favorites`, `/auth`, `/settings`, `/health`, `/api/health` · [`.env.example`](.env.example) · Design tokens in [`src/app/globals.css`](src/app/globals.css) | 🟡 Ready for Vercel connect |
+All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping the Next.js app at the repository root for zero-config Vercel deployments.
+
+| Week | Folder | Code | Assignment | Phase | Deliverables / Links | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Week 1** | [`week-01-setup/`](weeks/week-01-setup/README.md) | `FE-01` | Environment and AI toolchain | Setup | [README.md](README.md) · [CLAUDE.md](CLAUDE.md) · [LICENSE](LICENSE) · [`.gitignore`](.gitignore) | ✅ Completed |
+| **Week 2** | [`week-02-workflow-drill/`](weeks/week-02-workflow-drill/README.md) | `FE-03` | The AI-assisted workflow drill | Foundations | [WORKFLOW.md](WORKFLOW.md) · [Updated Rules (`CLAUDE.md`)](CLAUDE.md#project-specific-rules-learned-from-fe-03) · [`feat/settings-vague`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-vague) · [`feat/settings-structured`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-structured) · [Branch Diff](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/compare/feat/settings-vague...feat/settings-structured) | ✅ Completed |
+| **React Session** | [`react-session-bookshelf/`](weeks/react-session-bookshelf/README.md) | `Session` | BookShelf — MVVM React App with AI (inspired by mentor Ishak's MovieApp) | Applied Build | [AI_PROCESS.md](AI_PROCESS.md) · [`feat/bookshelf-mvvm`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/bookshelf-mvvm) · Routes: `/books`, `/favorites`, `/auth` | ✅ Completed |
+| **Week 3** | [`week-03-deployed-skeleton/`](weeks/week-03-deployed-skeleton/README.md) | `FE-04` | Capstone skeleton, deployed | Foundations | Routes: `/`, `/books`, `/books/[id]`, `/favorites`, `/auth`, `/settings`, `/health`, `/api/health` · [`.env.example`](.env.example) · Design tokens in [`src/app/globals.css`](src/app/globals.css) | 🟡 Ready for Vercel connect |
 
 ## Deployment (Vercel)
 
@@ -120,7 +122,13 @@ npm run build       # Production Next.js build
 │       └── book.ts
 ├── tsconfig.json
 ├── vitest.config.ts
-└── vitest.setup.ts
+├── vitest.setup.ts
+└── weeks/
+    ├── README.md
+    ├── react-session-bookshelf/
+    ├── week-01-setup/
+    ├── week-02-workflow-drill/
+    └── week-03-deployed-skeleton/
 ```
 
 > The FE-03 settings form comparison branches (`feat/settings-vague` and `feat/settings-structured`) remain separate for direct review.

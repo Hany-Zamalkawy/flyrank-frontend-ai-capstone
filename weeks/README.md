@@ -1,0 +1,10 @@
+# Weekly Tasks Index
+
+This directory organizes every internship week and assignment in the **FlyRank AI — Frontend AI Engineering** track without moving the deployable Next.js application from the repository root (so Vercel builds and previews stay zero-config).
+
+| Folder | Code | Assignment | Phase | Status |
+| --- | --- | --- | --- | --- |
+| [week-01-setup/](week-01-setup/README.md) | `FE-01` | Environment and AI toolchain | Setup | ✅ Completed |
+| [week-02-workflow-drill/](week-02-workflow-drill/README.md) | `FE-03` | The AI-assisted workflow drill | Foundations | ✅ Completed |
+| [react-session-bookshelf/](react-session-bookshelf/README.md) | `Session` | BookShelf — MVVM React App with AI | Applied Build | ✅ Completed |
+| [week-03-deployed-skeleton/](week-03-deployed-skeleton/README.md) | `FE-04` | Capstone skeleton, deployed | Foundations | 🟡 Ready for Vercel URL |
