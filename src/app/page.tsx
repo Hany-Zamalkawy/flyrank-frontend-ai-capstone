@@ -2,6 +2,12 @@ import Link from "next/link";
 
 const SPEC_SCREENS = [
   {
+    href: "/chat",
+    title: "AI Reading Concierge",
+    description: "Streaming token-by-token chat with Stop, auto-scroll, and persistence.",
+    mode: "Client Interactive",
+  },
+  {
     href: "/books",
     title: "Discover Books",
     description: "Browse curated titles and search Open Library live.",
@@ -57,8 +63,14 @@ export default function HomePage() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/books"
+            href="/chat"
             className="inline-flex items-center rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
+          >
+            Open AI Chat
+          </Link>
+          <Link
+            href="/books"
+            className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
           >
             Discover Books
           </Link>
