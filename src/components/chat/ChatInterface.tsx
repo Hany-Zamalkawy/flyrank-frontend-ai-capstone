@@ -138,9 +138,13 @@ export function formatChatError(error: Error, isOffline: boolean): {
 
 interface ChatInterfaceProps {
   configStatus: AIConfigStatus;
+  initialPrompt?: string;
 }
 
-export function ChatInterface({ configStatus }: ChatInterfaceProps) {
+export function ChatInterface({
+  configStatus,
+  initialPrompt = "",
+}: ChatInterfaceProps) {
   const transport = useMemo(
     () => new DefaultChatTransport({ api: "/api/chat" }),
     []
@@ -160,7 +164,7 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
     transport,
   });
 
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(initialPrompt);
   const [inputHint, setInputHint] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [stoppedNotice, setStoppedNotice] = useState(false);

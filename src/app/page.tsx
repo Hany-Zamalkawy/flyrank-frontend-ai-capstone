@@ -39,7 +39,8 @@ const SPEC_SCREENS = [
   {
     href: "/books/clean-code",
     title: "Book Detail",
-    description: "Dynamic detail route placeholder for full metadata & notes.",
+    description:
+      "Server-rendered metadata, key engineering takeaways, and AI concierge handoff.",
     mode: "Server Component",
   },
   {
@@ -57,8 +58,9 @@ const SPEC_SCREENS = [
   {
     href: "/settings",
     title: "Settings",
-    description: "Skeleton placeholder for profile, notifications, and privacy.",
-    mode: "Server Component",
+    description:
+      "Zod-validated profile and notification preferences with local persistence.",
+    mode: "Client Interactive",
   },
   {
     href: "/health",

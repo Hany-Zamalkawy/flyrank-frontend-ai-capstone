@@ -29,10 +29,10 @@ const APP_ROUTES: HealthReport["routes"] = [
   { path: "/buttons", label: "Buttons with a Brain", renderMode: "Client Interactive" },
   { path: "/3d", label: "3D Book Configurator", renderMode: "Client Interactive" },
   { path: "/books", label: "BookShelf Discovery", renderMode: "Client Interactive" },
-  { path: "/books/clean-code", label: "Book Detail (Placeholder)", renderMode: "Server Component" },
+  { path: "/books/clean-code", label: "Book Detail", renderMode: "Server Component" },
   { path: "/favorites", label: "Reading List (Protected)", renderMode: "Client Interactive" },
   { path: "/auth", label: "Sign In / Register", renderMode: "Client Interactive" },
-  { path: "/settings", label: "Settings (Skeleton)", renderMode: "Server Component" },
+  { path: "/settings", label: "Settings (Zod Form)", renderMode: "Client Interactive" },
   { path: "/health", label: "Health Check", renderMode: "Server Component" },
 ];
 
