@@ -80,3 +80,13 @@ Rules:
 3. Explain architectural trade-offs briefly when introducing new dependencies or patterns.
 4. Run available checks (`lint`, `typecheck`, `build`, `test`) after code changes once project scaffolding is added.
 5. Update `README.md` or this file whenever stack, scripts, or project conventions change.
+
+## Project-Specific Rules (Learned from FE-03)
+
+These rules are mandatory and review-checked on every PR:
+
+1. **Schema-based form validation only**: Validate form inputs with a shared `zod` schema in `src/lib/*-schema.ts` using `.trim()` on text fields and `new URL()` protocol allow-listing (`http:`/`https:`) for URLs. Never use ad-hoc inline regexes (e.g., `/^\S+@\S+$/`) or raw truthiness checks (`if (!value)`) inside submit handlers.
+2. **Accessible form contract**: Every form control must pair `<label htmlFor="...">` with a matching `id`, set `noValidate` on `<form>`, mark invalid fields with `aria-invalid` + `aria-describedby`, render errors with `role="alert"`, and announce save confirmations with `role="status" aria-live="polite"`.
+3. **Dirty, submit, and reset state**: Interactive forms must track `isDirty` and `isSubmitting`, disable submit/reset controls appropriately to prevent double submissions, clear prior success banners on the next field edit, and provide a `Reset` button that restores the last saved values and clears errors.
+4. **Server/Client split + tests**: Keep `src/app/**/page.tsx` as a Server Component that delegates interactive forms to `src/components/`, and ship Vitest + React Testing Library tests (`*.test.tsx`) covering whitespace rejection, invalid email/URL cases, successful submit, and reset behavior.
+
