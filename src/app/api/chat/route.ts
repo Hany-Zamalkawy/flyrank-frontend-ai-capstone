@@ -1,0 +1,103 @@
+import { anthropic } from "@ai-sdk/anthropic";
+import { convertToModelMessages, streamText, type UIMessage } from "ai";
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import {
+  AI_MODEL_CONFIG,
+  BOOKSHELF_SYSTEM_PROMPT,
+  getActiveModelId,
+  getAnthropicApiKey,
+} from "@/lib/ai/config";
+import { createDemoChatStreamResponse } from "@/lib/ai/demo-stream";
+
+export const dynamic = "force-dynamic";
+
+const textPartSchema = z.object({
+  type: z.literal("text"),
+  text: z.string().max(AI_MODEL_CONFIG.maxCharsPerMessage),
+});
+
+const otherPartSchema = z
+  .object({
+    type: z.string(),
+  })
+  .passthrough();
+
+const messageSchema = z.object({
+  id: z.string().min(1),
+  role: z.enum(["user", "assistant", "system"]),
+  parts: z.array(z.union([textPartSchema, otherPartSchema])).optional(),
+  content: z.string().max(AI_MODEL_CONFIG.maxCharsPerMessage).optional(),
+});
+
+const chatRequestSchema = z.object({
+  messages: z.array(messageSchema).min(1).max(AI_MODEL_CONFIG.maxMessagesPerRequest),
+});
+
+function extractText(
+  message: z.infer<typeof messageSchema>
+): string {
+  if (Array.isArray(message.parts)) {
+    return message.parts
+      .filter((part): part is z.infer<typeof textPartSchema> => part.type === "text")
+      .map((part) => part.text)
+      .join("");
+  }
+  return message.content ?? "";
+}
+
+export async function POST(req: Request) {
+  let rawBody: unknown;
+  try {
+    rawBody = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  }
+
+  const parsed = chatRequestSchema.safeParse(rawBody);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Please send a valid list of chat messages." },
+      { status: 400 }
+    );
+  }
+
+  const normalizedMessages = parsed.data.messages.map((message) => ({
+    role: message.role,
+    text: extractText(message),
+  }));
+
+  const apiKey = getAnthropicApiKey();
+
+  // When no server-side API key is configured, stream a real token-by-token
+  // demo response so reviewers can test streaming, stop/resume, and auto-scroll.
+  if (!apiKey) {
+    return createDemoChatStreamResponse(normalizedMessages, req.signal);
+  }
+
+  try {
+    const uiMessages: UIMessage[] = parsed.data.messages.map((message) => ({
+      id: message.id,
+      role: message.role,
+      parts: [{ type: "text", text: extractText(message) }],
+    }));
+
+    const modelMessages = await convertToModelMessages(uiMessages);
+
+    const result = streamText({
+      model: anthropic(getActiveModelId()),
+      system: BOOKSHELF_SYSTEM_PROMPT,
+      messages: modelMessages,
+      maxOutputTokens: AI_MODEL_CONFIG.maxOutputTokens,
+      temperature: AI_MODEL_CONFIG.temperature,
+      abortSignal: req.signal,
+    });
+
+    return result.toUIMessageStreamResponse();
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to generate a response right now. Please try again." },
+      { status: 500 }
+    );
+  }
+}
