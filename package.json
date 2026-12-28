@@ -13,9 +13,15 @@
     "@ai-sdk/anthropic": "^4.0.129",
     "@ai-sdk/react": "^4.0.217",
     "ai": "^7.1.21",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.96.0",
     "next": "^15.2.0",
+    "radix-ui": "^1.10.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.7.3",
     "zod": "^3.24.2"
   },
   "devDependencies": {
