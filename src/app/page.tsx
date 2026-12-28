@@ -20,6 +20,12 @@ const SPEC_SCREENS = [
     mode: "Client Interactive",
   },
   {
+    href: "/3d",
+    title: "3D Book Configurator",
+    description: "Lazy-loaded Three.js hardcover viewer with material & cover controls (FE-AA2).",
+    mode: "Client Interactive",
+  },
+  {
     href: "/books",
     title: "Discover Books",
     description: "Browse curated titles and search Open Library live.",

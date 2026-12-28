@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: "/chat", label: "AI Chat" },
   { href: "/playground", label: "Playground" },
   { href: "/buttons", label: "Buttons" },
+  { href: "/3d", label: "3D View" },
   { href: "/favorites", label: "Reading List" },
   { href: "/settings", label: "Settings" },
   { href: "/health", label: "Health" },

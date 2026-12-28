@@ -27,6 +27,7 @@ const APP_ROUTES: HealthReport["routes"] = [
   { path: "/chat", label: "Streaming AI Chat", renderMode: "Client Interactive" },
   { path: "/playground", label: "A11y Playground", renderMode: "Client Interactive" },
   { path: "/buttons", label: "Buttons with a Brain", renderMode: "Client Interactive" },
+  { path: "/3d", label: "3D Book Configurator", renderMode: "Client Interactive" },
   { path: "/books", label: "BookShelf Discovery", renderMode: "Client Interactive" },
   { path: "/books/clean-code", label: "Book Detail (Placeholder)", renderMode: "Server Component" },
   { path: "/favorites", label: "Reading List (Protected)", renderMode: "Client Interactive" },
