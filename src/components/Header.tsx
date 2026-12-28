@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 const NAV_LINKS = [
   { href: "/books", label: "Discover" },
   { href: "/chat", label: "AI Chat" },
+  { href: "/playground", label: "Playground" },
   { href: "/favorites", label: "Reading List" },
   { href: "/settings", label: "Settings" },
   { href: "/health", label: "Health" },

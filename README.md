@@ -13,6 +13,7 @@ All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping t
 | **React Session** | [`react-session-bookshelf/`](weeks/react-session-bookshelf/README.md) | `Session` | BookShelf — MVVM React App with AI (inspired by mentor Ishak's MovieApp) | Applied Build | [AI_PROCESS.md](AI_PROCESS.md) · [`feat/bookshelf-mvvm`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/bookshelf-mvvm) · Routes: `/books`, `/favorites`, `/auth` | ✅ Completed |
 | **Week 3** | [`week-03-deployed-skeleton/`](weeks/week-03-deployed-skeleton/README.md) | `FE-04` | Capstone skeleton, deployed | Foundations | Routes: `/`, `/books`, `/books/[id]`, `/favorites`, `/auth`, `/settings`, `/health`, `/api/health` · [`.env.example`](.env.example) · Design tokens in [`src/app/globals.css`](src/app/globals.css) | 🟡 Ready for Vercel connect |
 | **Week 4** | [`week-04-streaming-chat/`](weeks/week-04-streaming-chat/README.md) | `FE-06` | Streaming AI chat interface | Build (core) | [`/chat`](src/app/chat/page.tsx) · [`POST /api/chat`](src/app/api/chat/route.ts) · [`src/lib/ai/config.ts`](src/lib/ai/config.ts) · [`ChatInterface.tsx`](src/components/chat/ChatInterface.tsx) | ✅ Completed |
+| **Week 4** | [`week-04-accessible-components/`](weeks/week-04-accessible-components/README.md) | `FE-05` | Accessible component fundamentals | Foundations | [`playground/`](playground/) · [`playground/NOTES.md`](playground/NOTES.md) · [`/playground`](src/app/playground/page.tsx) | ✅ Completed |
 
 ## Deployment (Vercel)
 
@@ -132,6 +133,7 @@ npm run build       # Production Next.js build
     ├── week-01-setup/
     ├── week-02-workflow-drill/
     ├── week-03-deployed-skeleton/
+    ├── week-04-accessible-components/
     └── week-04-streaming-chat/
 ```
 

@@ -8,6 +8,12 @@ const SPEC_SCREENS = [
     mode: "Client Interactive",
   },
   {
+    href: "/playground",
+    title: "Accessibility Playground",
+    description: "Hand-built Modal, Tabs, and Disclosure vs. shadcn/ui notes (FE-05).",
+    mode: "Client Interactive",
+  },
+  {
     href: "/books",
     title: "Discover Books",
     description: "Browse curated titles and search Open Library live.",

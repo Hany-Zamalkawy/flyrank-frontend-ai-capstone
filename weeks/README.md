@@ -9,3 +9,4 @@ This directory organizes every internship week and assignment in the **FlyRank A
 | [react-session-bookshelf/](react-session-bookshelf/README.md) | `Session` | BookShelf — MVVM React App with AI | Applied Build | ✅ Completed |
 | [week-03-deployed-skeleton/](week-03-deployed-skeleton/README.md) | `FE-04` | Capstone skeleton, deployed | Foundations | 🟡 Ready for Vercel URL |
 | [week-04-streaming-chat/](week-04-streaming-chat/README.md) | `FE-06` | Streaming AI chat interface | Build (core) | ✅ Completed |
+| [week-04-accessible-components/](week-04-accessible-components/README.md) | `FE-05` | Accessible component fundamentals | Foundations | ✅ Completed |

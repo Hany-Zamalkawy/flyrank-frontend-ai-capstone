@@ -25,6 +25,7 @@ export interface HealthReport {
 const APP_ROUTES: HealthReport["routes"] = [
   { path: "/", label: "Capstone Hub", renderMode: "Server Component" },
   { path: "/chat", label: "Streaming AI Chat", renderMode: "Client Interactive" },
+  { path: "/playground", label: "A11y Playground", renderMode: "Client Interactive" },
   { path: "/books", label: "BookShelf Discovery", renderMode: "Client Interactive" },
   { path: "/books/clean-code", label: "Book Detail (Placeholder)", renderMode: "Server Component" },
   { path: "/favorites", label: "Reading List (Protected)", renderMode: "Client Interactive" },
