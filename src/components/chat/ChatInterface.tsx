@@ -289,6 +289,11 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === "Escape" && isBusy) {
+      event.preventDefault();
+      handleStop();
+      return;
+    }
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       void submitPrompt(input);
@@ -332,7 +337,7 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
   const friendlyError = error ? formatChatError(error, isOffline) : null;
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-4rem)] max-w-4xl flex-col px-2.5 py-2.5 sm:px-6 sm:py-6">
+    <main className="mx-auto flex h-[calc(100dvh-4rem)] max-w-4xl flex-col px-2.5 py-2.5 sm:px-6 sm:py-6">
       <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         {/* Header bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 sm:px-5">
@@ -403,6 +408,8 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
             onScroll={handleScroll}
             role="log"
             aria-live="polite"
+            aria-atomic="false"
+            aria-relevant="additions text"
             aria-label="Chat messages"
             className="h-full space-y-4 overflow-y-auto overscroll-contain px-3.5 py-4 sm:px-6 sm:py-5"
           >
@@ -432,7 +439,7 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
                 </div>
 
                 <div className="mt-4 w-full max-w-lg border-t border-slate-100 pt-3">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
                     Test failure states (FE-08)
                   </p>
                   <div className="flex flex-wrap justify-center gap-2">
@@ -625,6 +632,8 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
               <button
                 type="button"
                 onClick={handleStop}
+                aria-label="Stop generating response"
+                aria-keyshortcuts="Escape"
                 className="inline-flex h-[44px] shrink-0 items-center justify-center rounded-xl bg-red-600 px-4 text-sm font-semibold text-white transition hover:bg-red-700"
               >
                 Stop
@@ -658,6 +667,6 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
           )}
         </form>
       </section>
-    </div>
+    </main>
   );
 }

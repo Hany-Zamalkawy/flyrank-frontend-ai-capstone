@@ -26,7 +26,7 @@ export default function GlobalRouteError({ error, reset }: ErrorBoundaryProps) {
           Don&apos;t worry — your saved books and chat history are still safe in your browser.
         </p>
         {error.digest && (
-          <p className="mt-3 font-mono text-xs text-slate-400">
+          <p className="mt-3 font-mono text-xs text-slate-600">
             Reference: {error.digest}
           </p>
         )}

@@ -61,7 +61,7 @@ describe("ChatInterface lifecycle states (mocked AI route)", () => {
       /thinking/i
     );
     expect(screen.getByLabelText(/message bookshelf ai/i)).toBeDisabled();
-    expect(screen.getByRole("button", { name: /^stop$/i })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /^stop generating response$/i })).toBeEnabled();
   });
 
   it("renders streamed text and typed tool parts and calls stop() on Stop click", async () => {
@@ -120,7 +120,7 @@ describe("ChatInterface lifecycle states (mocked AI route)", () => {
       screen.getByRole("img", { name: /books per decade/i })
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /^stop$/i }));
+    await user.click(screen.getByRole("button", { name: /^stop generating response$/i }));
     expect(mockStop).toHaveBeenCalledTimes(1);
   });
 

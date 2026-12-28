@@ -29,6 +29,10 @@ export function BookCard({
           <img
             src={book.coverUrl ?? undefined}
             alt={`Cover of ${book.title}`}
+            width={180}
+            height={192}
+            loading="lazy"
+            decoding="async"
             onError={() => setImageFailed(true)}
             className="h-full w-full object-cover"
           />
