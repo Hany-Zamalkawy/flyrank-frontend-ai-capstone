@@ -82,9 +82,14 @@ body {
   animation: thinking-pulse 1.1s ease-in-out infinite;
 }
 
+.tool-state-morph {
+  animation: chat-enter 200ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chat-message-enter,
-  .thinking-dot {
+  .thinking-dot,
+  .tool-state-morph {
     animation: none;
   }
 }

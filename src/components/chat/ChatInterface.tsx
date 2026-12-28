@@ -13,22 +13,72 @@ import {
 } from "react";
 import type { AIConfigStatus } from "@/lib/ai/config";
 import { MessageContent } from "./MessageContent";
+import {
+  ToolResultCard,
+  type ToolPartState,
+  type ToolPartViewData,
+} from "./ToolResultCard";
 
-const STORAGE_KEY = "bookshelf_chat_messages_v1";
+const STORAGE_KEY = "bookshelf_chat_messages_v2";
 const BOTTOM_PIN_THRESHOLD_PX = 64;
 
 const STARTER_PROMPTS = [
-  "Build me a 4-week Frontend & AI reading plan",
   "Recommend two classic UX & design books",
-  "Compare Clean Code vs The Pragmatic Programmer",
-  "Show a TypeScript code snippet for server-only AI config",
+  "Build me a 4-week Frontend & AI reading plan",
+  "Search software engineering books",
+  "Simulate a tool error to test recovery",
 ];
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
 
 function getMessageText(message: UIMessage): string {
   return message.parts
     .filter((part): part is { type: "text"; text: string } => part.type === "text")
     .map((part) => part.text)
     .join("");
+}
+
+function extractToolPart(part: unknown): ToolPartViewData | null {
+  if (!isRecord(part) || typeof part.type !== "string") return null;
+  if (!part.type.startsWith("tool-") && part.type !== "dynamic-tool") {
+    return null;
+  }
+
+  const state = part.state;
+  if (
+    state !== "input-streaming" &&
+    state !== "input-available" &&
+    state !== "output-available" &&
+    state !== "output-error"
+  ) {
+    return null;
+  }
+
+  const toolName =
+    part.type === "dynamic-tool" && typeof part.toolName === "string"
+      ? part.toolName
+      : part.type.replace(/^tool-/, "");
+
+  const toolCallId =
+    typeof part.toolCallId === "string" ? part.toolCallId : `${toolName}-call`;
+
+  return {
+    toolCallId,
+    toolName,
+    state: state as ToolPartState,
+    input: part.input,
+    output: part.output,
+    errorText: typeof part.errorText === "string" ? part.errorText : undefined,
+  };
+}
+
+function hasVisibleAssistantContent(message: UIMessage): boolean {
+  return message.parts.some((part) => {
+    if (part.type === "text") return part.text.trim().length > 0;
+    return extractToolPart(part) !== null;
+  });
 }
 
 function loadStoredMessages(): UIMessage[] {
@@ -69,11 +119,15 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
 
   const isBusy = status === "submitted" || status === "streaming";
   const lastMessage = messages[messages.length - 1];
-  const lastAssistantText =
-    lastMessage?.role === "assistant" ? getMessageText(lastMessage) : "";
+  const lastAssistantHasContent =
+    lastMessage?.role === "assistant" && hasVisibleAssistantContent(lastMessage);
   const showThinkingIndicator =
     status === "submitted" ||
-    (status === "streaming" && lastAssistantText.trim().length === 0);
+    (status === "streaming" && !lastAssistantHasContent);
+  const lastAssistantSignature =
+    lastMessage?.role === "assistant"
+      ? `${getMessageText(lastMessage).length}:${lastMessage.parts.length}`
+      : "";
 
   // Restore saved conversation once on mount
   useEffect(() => {
@@ -104,7 +158,13 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
   useEffect(() => {
     if (!isPinnedToBottom) return;
     scrollToBottom(isBusy ? "auto" : "smooth");
-  }, [isBusy, isPinnedToBottom, lastAssistantText, messages.length, scrollToBottom]);
+  }, [
+    isBusy,
+    isPinnedToBottom,
+    lastAssistantSignature,
+    messages.length,
+    scrollToBottom,
+  ]);
 
   function handleScroll() {
     const el = scrollContainerRef.current;
@@ -118,17 +178,20 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
     scrollToBottom("smooth");
   }
 
-  async function submitPrompt(rawText: string) {
-    const trimmed = rawText.trim();
-    if (!trimmed || isBusy) return;
+  const submitPrompt = useCallback(
+    async (rawText: string) => {
+      const trimmed = rawText.trim();
+      if (!trimmed || isBusy) return;
 
-    setStoppedNotice(false);
-    clearError();
-    setInput("");
-    setIsPinnedToBottom(true);
+      setStoppedNotice(false);
+      clearError();
+      setInput("");
+      setIsPinnedToBottom(true);
 
-    await sendMessage({ text: trimmed });
-  }
+      await sendMessage({ text: trimmed });
+    },
+    [clearError, isBusy, sendMessage]
+  );
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -145,7 +208,6 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
   function handleStop() {
     stop();
     setStoppedNotice(true);
-    // Re-focus input immediately so "Stop, then send again" feels effortless
     window.requestAnimationFrame(() => {
       textareaRef.current?.focus();
     });
@@ -174,8 +236,8 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
             </h1>
             <p className="truncate text-xs text-slate-500">
               {configStatus.provider === "anthropic"
-                ? `Live Claude stream (${configStatus.model})`
-                : "Demo stream mode (set server-only ANTHROPIC_API_KEY for live Claude)"}
+                ? `Live Claude stream + tools (${configStatus.model})`
+                : "Demo stream + tools (set server-only ANTHROPIC_API_KEY for live Claude)"}
             </p>
           </div>
 
@@ -223,15 +285,14 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
             {messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center py-8 text-center">
                 <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-                  FE-06 · Streaming Chat
+                  FE-06 &amp; FE-07 · Streaming + Generative UI Tools
                 </span>
                 <h2 className="mt-3 text-xl font-bold tracking-tight text-slate-900">
                   What would you like to read next?
                 </h2>
                 <p className="mt-2 max-w-md text-sm text-slate-600">
-                  Ask for book recommendations, comparisons, or a multi-week reading
-                  plan. Try pressing <strong>Stop</strong> mid-stream and sending a
-                  follow-up.
+                  Ask for book searches, weekly reading plans (rendered with charts),
+                  or trigger a simulated tool error to inspect all four tool states.
                 </p>
 
                 <div className="mt-6 grid w-full max-w-lg grid-cols-1 gap-2 sm:grid-cols-2">
@@ -240,7 +301,11 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
                       key={prompt}
                       type="button"
                       onClick={() => void submitPrompt(prompt)}
-                      className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left text-xs font-medium text-slate-700 transition hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700"
+                      className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition ${
+                        prompt.toLowerCase().includes("error")
+                          ? "border-red-200 bg-red-50/70 text-red-700 hover:border-red-400 hover:bg-red-50"
+                          : "border-slate-200 bg-slate-50 text-slate-700 hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700"
+                      }`}
                     >
                       {prompt}
                     </button>
@@ -250,12 +315,11 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
             ) : (
               messages.map((message, index) => {
                 const isUser = message.role === "user";
-                const text = getMessageText(message);
                 const isLastMessage = index === messages.length - 1;
                 const isMessageStreaming =
                   !isUser && isLastMessage && status === "streaming";
 
-                if (!isUser && text.length === 0 && isMessageStreaming) {
+                if (!isUser && !hasVisibleAssistantContent(message) && isMessageStreaming) {
                   return null;
                 }
 
@@ -267,10 +331,10 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
                     }`}
                   >
                     <div
-                      className={`max-w-[88%] rounded-2xl px-4 py-3 sm:max-w-[78%] ${
+                      className={`max-w-[92%] rounded-2xl px-4 py-3 sm:max-w-[84%] ${
                         isUser
                           ? "rounded-br-sm bg-brand-600 text-sm text-white"
-                          : "rounded-bl-sm border border-slate-200 bg-slate-50 text-slate-900"
+                          : "w-full rounded-bl-sm border border-slate-200 bg-slate-50 text-slate-900"
                       }`}
                     >
                       <p
@@ -282,12 +346,37 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
                       </p>
 
                       {isUser ? (
-                        <p className="whitespace-pre-wrap leading-relaxed">{text}</p>
+                        <p className="whitespace-pre-wrap leading-relaxed">
+                          {getMessageText(message)}
+                        </p>
                       ) : (
-                        <MessageContent
-                          text={text}
-                          isStreaming={isMessageStreaming}
-                        />
+                        <div className="space-y-2">
+                          {message.parts.map((part, partIndex) => {
+                            if (part.type === "text") {
+                              if (part.text.trim().length === 0) return null;
+                              return (
+                                <MessageContent
+                                  key={`${message.id}-text-${partIndex}`}
+                                  text={part.text}
+                                  isStreaming={isMessageStreaming}
+                                />
+                              );
+                            }
+
+                            const toolPart = extractToolPart(part);
+                            if (toolPart) {
+                              return (
+                                <ToolResultCard
+                                  key={toolPart.toolCallId}
+                                  part={toolPart}
+                                  onRetry={(prompt) => void submitPrompt(prompt)}
+                                />
+                              );
+                            }
+
+                            return null;
+                          })}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -295,7 +384,7 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
               })
             )}
 
-            {/* Smooth thinking indicator -> first-token handoff */}
+            {/* Smooth thinking indicator -> first-token / tool handoff */}
             {showThinkingIndicator && (
               <div
                 role="status"
@@ -314,10 +403,7 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
             )}
 
             {stoppedNotice && !isBusy && (
-              <p
-                role="status"
-                className="text-center text-xs text-slate-500"
-              >
+              <p role="status" className="text-center text-xs text-slate-500">
                 Generation stopped — partial response kept above. Send another message anytime.
               </p>
             )}
@@ -332,7 +418,6 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
             )}
           </div>
 
-          {/* Floating "Jump to latest" button when user scrolls up */}
           {!isPinnedToBottom && messages.length > 0 && (
             <button
               type="button"
@@ -364,7 +449,7 @@ export function ChatInterface({ configStatus }: ChatInterfaceProps) {
               placeholder={
                 isBusy
                   ? "Streaming response... press Stop to interrupt"
-                  : "Ask about books, UX, or a reading plan..."
+                  : "Ask to search books, build a reading plan, or simulate a tool error..."
               }
               className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100 disabled:bg-slate-100"
             />
