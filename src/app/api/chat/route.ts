@@ -14,9 +14,12 @@ import {
   getAnthropicApiKey,
 } from "@/lib/ai/config";
 import { createDemoChatStreamResponse } from "@/lib/ai/demo-stream";
+import { checkRateLimit, getClientIp } from "@/lib/ai/rate-limit";
 import { bookShelfTools } from "@/lib/ai/tools";
 
 export const dynamic = "force-dynamic";
+/** Caps serverless streaming execution so stalled requests cannot run indefinitely. */
+export const maxDuration = 30;
 
 const textPartSchema = z.object({
   type: z.literal("text"),
@@ -37,13 +40,18 @@ const messageSchema = z.object({
 });
 
 const chatRequestSchema = z.object({
-  messages: z.array(messageSchema).min(1).max(AI_MODEL_CONFIG.maxMessagesPerRequest),
+  messages: z
+    .array(messageSchema)
+    .min(1)
+    .max(AI_MODEL_CONFIG.maxMessagesPerRequest),
 });
 
 function extractText(message: z.infer<typeof messageSchema>): string {
   if (Array.isArray(message.parts)) {
     return message.parts
-      .filter((part): part is z.infer<typeof textPartSchema> => part.type === "text")
+      .filter(
+        (part): part is z.infer<typeof textPartSchema> => part.type === "text"
+      )
       .map((part) => part.text)
       .join("");
   }
@@ -51,6 +59,25 @@ function extractText(message: z.infer<typeof messageSchema>): string {
 }
 
 export async function POST(req: Request) {
+  const ip = getClientIp(req);
+  const rate = checkRateLimit(ip);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error:
+          "Rate limit exceeded. Please wait before sending another message.",
+      },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(rate.retryAfterSeconds),
+          "X-RateLimit-Limit": String(rate.limit),
+          "X-RateLimit-Remaining": "0",
+        },
+      }
+    );
+  }
+
   let rawBody: unknown;
   try {
     rawBody = await req.json();
@@ -71,6 +98,20 @@ export async function POST(req: Request) {
     text: extractText(message),
   }));
 
+  const totalChars = normalizedMessages.reduce(
+    (sum, message) => sum + message.text.length,
+    0
+  );
+  if (totalChars > AI_MODEL_CONFIG.maxTotalChars) {
+    return NextResponse.json(
+      {
+        error:
+          "Conversation payload is too large. Start a new chat and try again.",
+      },
+      { status: 413 }
+    );
+  }
+
   const latestUserText =
     [...normalizedMessages].reverse().find((m) => m.role === "user")?.text ?? "";
 
@@ -83,7 +124,11 @@ export async function POST(req: Request) {
       },
       {
         status: 429,
-        headers: { "Retry-After": "5" },
+        headers: {
+          "Retry-After": "5",
+          "X-RateLimit-Limit": String(rate.limit),
+          "X-RateLimit-Remaining": String(rate.remaining),
+        },
       }
     );
   }

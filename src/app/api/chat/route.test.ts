@@ -1,7 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { resetRateLimitBuckets } from "@/lib/ai/rate-limit";
 import { POST } from "./route";
 
 describe("POST /api/chat sabotage tests", () => {
+  beforeEach(() => {
+    resetRateLimitBuckets();
+  });
   it("returns 400 on malformed JSON payload", async () => {
     const req = new Request("http://localhost:3000/api/chat", {
       method: "POST",
@@ -67,5 +71,23 @@ describe("POST /api/chat sabotage tests", () => {
     expect(res.status).toBe(200);
     const streamBody = await res.text();
     expect(streamBody).toContain("Stream interrupted mid-response");
+  });
+
+  it("returns 413 when combined conversation exceeds maxTotalChars", async () => {
+    const bigText = "x".repeat(4000);
+    const messages = Array.from({ length: 7 }, (_, index) => ({
+      id: `m-${index}`,
+      role: "user" as const,
+      parts: [{ type: "text" as const, text: bigText }],
+    }));
+
+    const req = new Request("http://localhost:3000/api/chat", {
+      method: "POST",
+      body: JSON.stringify({ messages }),
+      headers: { "content-type": "application/json" },
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(413);
   });
 });

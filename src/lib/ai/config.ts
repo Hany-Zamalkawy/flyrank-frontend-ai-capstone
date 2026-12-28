@@ -21,6 +21,8 @@ export const AI_MODEL_CONFIG = {
   maxMessagesPerRequest: 30,
   /** Upper bound on characters per incoming text message. */
   maxCharsPerMessage: 4000,
+  /** Upper bound on total combined characters across all messages in one request. */
+  maxTotalChars: 24_000,
 } as const;
 
 /**
