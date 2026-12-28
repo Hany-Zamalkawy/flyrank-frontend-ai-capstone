@@ -8,12 +8,14 @@ Capstone repository for the **FlyRank AI Frontend AI Engineering** track.
 | --- | --- | --- | --- | --- | --- |
 | **Week 1** | `FE-01` | Environment and AI toolchain | Setup | [README.md](README.md) · [CLAUDE.md](CLAUDE.md) · [LICENSE](LICENSE) · [`.gitignore`](.gitignore) | ✅ Completed |
 | **Week 2** | `FE-03` | The AI-assisted workflow drill | Foundations | [WORKFLOW.md](WORKFLOW.md) · [Updated Rules (`CLAUDE.md`)](CLAUDE.md#project-specific-rules-learned-from-fe-03) · [`feat/settings-vague`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-vague) · [`feat/settings-structured`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-structured) · [Branch Diff](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/compare/feat/settings-vague...feat/settings-structured) | ✅ Completed |
+| **React Session** | `Session` | BookShelf — MVVM React App with AI (inspired by mentor Ishak's MovieApp) | Applied Build | [AI_PROCESS.md](AI_PROCESS.md) · [`feat/bookshelf-mvvm`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/bookshelf-mvvm) · Routes: `/books`, `/favorites`, `/auth` | ✅ Completed |
 
 ## Tech Stack
 
 - **Framework:** Next.js (App Router)
 - **Language:** TypeScript (strict mode)
 - **Styling:** Tailwind CSS
+- **Architecture:** MVVM (`*Model`, `use*ViewModel`, `*View`) + Service Layer + React Context
 - **Validation:** Zod
 - **Testing:** Vitest & React Testing Library
 - **AI Toolchain:** Cursor IDE / Claude Code CLI
@@ -33,18 +35,25 @@ npm install
 npm run dev
 ```
 
+Visit:
+- `http://localhost:3000` — Capstone hub
+- `http://localhost:3000/books` — BookShelf discovery & live search
+- `http://localhost:3000/favorites` — Protected reading list
+- `http://localhost:3000/auth` — Sign in / Create account (local demo auth)
+
 ### Verification Commands
 
 ```bash
 npm run typecheck   # TypeScript strict type checking
-npm test            # Run Vitest unit & component tests (on feature branches)
+npm test            # Run Vitest unit & component tests
 npm run build       # Production Next.js build
 ```
 
 ## AI-Assisted Workflow & Conventions
 
 - **`CLAUDE.md`**: Documents the project stack, architecture, coding standards, and concrete review rules learned during the internship.
-- **`WORKFLOW.md`**: Compares vague vs. structured AI prompting across correctness, accessibility, edge cases, and review effort.
+- **`WORKFLOW.md`**: Compares vague vs. structured AI prompting across correctness, accessibility, edge cases, and review effort (FE-03).
+- **`AI_PROCESS.md`**: Records the prompts used, AI assistance, and manual refactoring performed while building BookShelf.
 - **Commits**: All commits follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `style:`).
 
 ## Repository Structure
@@ -52,6 +61,7 @@ npm run build       # Production Next.js build
 ```text
 .
 ├── .gitignore
+├── AI_PROCESS.md
 ├── CLAUDE.md
 ├── LICENSE
 ├── README.md
@@ -60,16 +70,36 @@ npm run build       # Production Next.js build
 ├── package.json
 ├── postcss.config.mjs
 ├── src/
-│   └── app/
-│       ├── globals.css
-│       ├── layout.tsx
-│       └── page.tsx
+│   ├── app/
+│   │   ├── auth/page.tsx
+│   │   ├── books/page.tsx
+│   │   ├── favorites/page.tsx
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── BookCard.test.tsx
+│   │   ├── BookCard.tsx
+│   │   └── Header.tsx
+│   ├── context/
+│   │   └── AuthContext.tsx
+│   ├── features/
+│   │   ├── auth/          # authModel, useAuthViewModel, AuthView, authModel.test
+│   │   ├── favorites/     # favoritesModel, useFavoritesViewModel, FavoritesView
+│   │   └── home/          # homeModel, useHomeViewModel, HomeView, homeModel.test
+│   ├── services/
+│   │   ├── authService.ts
+│   │   ├── bookService.ts
+│   │   └── favoritesService.ts
+│   └── types/
+│       ├── auth.ts
+│       └── book.ts
 ├── tsconfig.json
 ├── vitest.config.ts
 └── vitest.setup.ts
 ```
 
-> Feature branch implementations (`src/lib/settings-schema.ts`, `src/components/SettingsForm.tsx`, `src/components/SettingsForm.test.tsx`, `src/app/settings/page.tsx`) live on their respective Week 2 branches (`feat/settings-vague` and `feat/settings-structured`).
+> The FE-03 settings form comparison branches (`feat/settings-vague` and `feat/settings-structured`) remain separate for direct review.
 
 ## License
 
