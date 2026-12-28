@@ -20,6 +20,7 @@ All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping t
 | **Week 6** | [`week-06-buttons-with-a-brain/`](weeks/week-06-buttons-with-a-brain/README.md) | `FE-AA1` | Buttons with a Brain (Motion & State) | Build+ | [`/buttons`](src/app/buttons/page.tsx) · [`StatefulButton.tsx`](src/components/motion/StatefulButton.tsx) · [`ButtonsDemo.tsx`](src/components/motion/ButtonsDemo.tsx) | ✅ Completed |
 | **Week 7** | [`week-07-a11y-perf-audit/`](weeks/week-07-a11y-perf-audit/README.md) | `FE-10` | Accessibility & performance audit | Build (polish) | [`AUDIT.md`](AUDIT.md) · Skip link · AI `aria-live` · WCAG AA fixes | ✅ Fixes & `AUDIT.md` ready |
 | **Week 7** | [`week-07-3d-web-experience/`](weeks/week-07-3d-web-experience/README.md) | `FE-AA2` | Interactive 3D Book Configurator | Build+ | [`/3d`](src/app/3d/page.tsx) · [`BookScene3D.tsx`](src/components/three/BookScene3D.tsx) · [`BookViewerExperience.tsx`](src/components/three/BookViewerExperience.tsx) | ✅ Completed |
+| **Week 7** | [`week-07-shader-hero/`](weeks/week-07-shader-hero/README.md) | `Shader` | Custom GLSL Aurora Hero | Build+ | [`/`](src/app/page.tsx) · [`auroraHero.glsl.ts`](src/shaders/auroraHero.glsl.ts) · [`ShaderHero.tsx`](src/components/hero/ShaderHero.tsx) | ✅ Completed |
 
 ## Deployment (Vercel)
 
@@ -188,7 +189,8 @@ Defined in [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) with Zod schemas (`.desc
     ├── week-06-buttons-with-a-brain/
     ├── week-06-testing-pass/
     ├── week-07-3d-web-experience/
-    └── week-07-a11y-perf-audit/
+    ├── week-07-a11y-perf-audit/
+    └── week-07-shader-hero/
 ```
 
 > The FE-03 settings form comparison branches (`feat/settings-vague` and `feat/settings-structured`) remain separate for direct review.
