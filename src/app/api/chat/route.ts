@@ -1,5 +1,10 @@
 import { anthropic } from "@ai-sdk/anthropic";
-import { convertToModelMessages, streamText, type UIMessage } from "ai";
+import {
+  convertToModelMessages,
+  stepCountIs,
+  streamText,
+  type UIMessage,
+} from "ai";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import {
@@ -9,6 +14,7 @@ import {
   getAnthropicApiKey,
 } from "@/lib/ai/config";
 import { createDemoChatStreamResponse } from "@/lib/ai/demo-stream";
+import { bookShelfTools } from "@/lib/ai/tools";
 
 export const dynamic = "force-dynamic";
 
@@ -34,9 +40,7 @@ const chatRequestSchema = z.object({
   messages: z.array(messageSchema).min(1).max(AI_MODEL_CONFIG.maxMessagesPerRequest),
 });
 
-function extractText(
-  message: z.infer<typeof messageSchema>
-): string {
+function extractText(message: z.infer<typeof messageSchema>): string {
   if (Array.isArray(message.parts)) {
     return message.parts
       .filter((part): part is z.infer<typeof textPartSchema> => part.type === "text")
@@ -70,7 +74,8 @@ export async function POST(req: Request) {
   const apiKey = getAnthropicApiKey();
 
   // When no server-side API key is configured, stream a real token-by-token
-  // demo response so reviewers can test streaming, stop/resume, and auto-scroll.
+  // response including full tool-part lifecycle events so reviewers can test
+  // input-streaming, input-available, output-available, and output-error live.
   if (!apiKey) {
     return createDemoChatStreamResponse(normalizedMessages, req.signal);
   }
@@ -88,6 +93,8 @@ export async function POST(req: Request) {
       model: anthropic(getActiveModelId()),
       system: BOOKSHELF_SYSTEM_PROMPT,
       messages: modelMessages,
+      tools: bookShelfTools,
+      stopWhen: stepCountIs(3),
       maxOutputTokens: AI_MODEL_CONFIG.maxOutputTokens,
       temperature: AI_MODEL_CONFIG.temperature,
       abortSignal: req.signal,
