@@ -9,12 +9,20 @@ Capstone repository for the **FlyRank AI Frontend AI Engineering** track.
 | **Week 1** | `FE-01` | Environment and AI toolchain | Setup | [README.md](README.md) · [CLAUDE.md](CLAUDE.md) · [LICENSE](LICENSE) · [`.gitignore`](.gitignore) | ✅ Completed |
 | **Week 2** | `FE-03` | The AI-assisted workflow drill | Foundations | [WORKFLOW.md](WORKFLOW.md) · [Updated Rules (`CLAUDE.md`)](CLAUDE.md#project-specific-rules-learned-from-fe-03) · [`feat/settings-vague`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-vague) · [`feat/settings-structured`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-structured) · [Branch Diff](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/compare/feat/settings-vague...feat/settings-structured) | ✅ Completed |
 | **React Session** | `Session` | BookShelf — MVVM React App with AI (inspired by mentor Ishak's MovieApp) | Applied Build | [AI_PROCESS.md](AI_PROCESS.md) · [`feat/bookshelf-mvvm`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/bookshelf-mvvm) · Routes: `/books`, `/favorites`, `/auth` | ✅ Completed |
+| **Week 3** | `FE-04` | Capstone skeleton, deployed | Foundations | Routes: `/`, `/books`, `/books/[id]`, `/favorites`, `/auth`, `/settings`, `/health`, `/api/health` · [`.env.example`](.env.example) · Design tokens in [`src/app/globals.css`](src/app/globals.css) | 🟡 Ready for Vercel connect |
+
+## Deployment (Vercel)
+
+- **Repository:** https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone
+- **Environment variables:** Copy `.env.example` to `.env.local` locally or configure the same keys in **Vercel → Project Settings → Environment Variables**. No secrets are committed to the repo.
+- **Health check endpoints:** `/health` (Server Component UI) and `/api/health` (JSON status handler).
+- **Preview URL:** Add your live `*.vercel.app` URL here after importing the repo into Vercel.
 
 ## Tech Stack
 
-- **Framework:** Next.js (App Router)
+- **Framework:** Next.js 15 (App Router, Server Components by default)
 - **Language:** TypeScript (strict mode)
-- **Styling:** Tailwind CSS
+- **Styling:** Tailwind CSS v4 + `@theme` design tokens
 - **Architecture:** MVVM (`*Model`, `use*ViewModel`, `*View`) + Service Layer + React Context
 - **Validation:** Zod
 - **Testing:** Vitest & React Testing Library
@@ -31,15 +39,20 @@ Capstone repository for the **FlyRank AI Frontend AI Engineering** track.
 ```bash
 git clone https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone.git
 cd flyrank-frontend-ai-capstone
+cp .env.example .env.local
 npm install
 npm run dev
 ```
 
 Visit:
-- `http://localhost:3000` — Capstone hub
+- `http://localhost:3000` — Capstone hub (all routed screens)
 - `http://localhost:3000/books` — BookShelf discovery & live search
+- `http://localhost:3000/books/clean-code` — Book detail placeholder (`Server Component`)
 - `http://localhost:3000/favorites` — Protected reading list
 - `http://localhost:3000/auth` — Sign in / Create account (local demo auth)
+- `http://localhost:3000/settings` — Settings screen skeleton (`Server Component`)
+- `http://localhost:3000/health` — Live server-fetched health check UI
+- `http://localhost:3000/api/health` — Health check JSON endpoint
 
 ### Verification Commands
 
@@ -60,6 +73,7 @@ npm run build       # Production Next.js build
 
 ```text
 .
+├── .env.example
 ├── .gitignore
 ├── AI_PROCESS.md
 ├── CLAUDE.md
@@ -71,12 +85,18 @@ npm run build       # Production Next.js build
 ├── postcss.config.mjs
 ├── src/
 │   ├── app/
+│   │   ├── api/health/route.ts
 │   │   ├── auth/page.tsx
-│   │   ├── books/page.tsx
+│   │   ├── books/
+│   │   │   ├── [id]/page.tsx
+│   │   │   └── page.tsx
 │   │   ├── favorites/page.tsx
 │   │   ├── globals.css
+│   │   ├── health/page.tsx
 │   │   ├── layout.tsx
-│   │   └── page.tsx
+│   │   ├── not-found.tsx
+│   │   ├── page.tsx
+│   │   └── settings/page.tsx
 │   ├── components/
 │   │   ├── BookCard.test.tsx
 │   │   ├── BookCard.tsx
@@ -87,6 +107,10 @@ npm run build       # Production Next.js build
 │   │   ├── auth/          # authModel, useAuthViewModel, AuthView, authModel.test
 │   │   ├── favorites/     # favoritesModel, useFavoritesViewModel, FavoritesView
 │   │   └── home/          # homeModel, useHomeViewModel, HomeView, homeModel.test
+│   ├── lib/
+│   │   ├── env.ts
+│   │   ├── health.test.ts
+│   │   └── health.ts
 │   ├── services/
 │   │   ├── authService.ts
 │   │   ├── bookService.ts
