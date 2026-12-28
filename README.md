@@ -18,6 +18,7 @@ All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping t
 | **Week 5** | [`week-05-error-empty-edge-cases/`](weeks/week-05-error-empty-edge-cases/README.md) | `FE-08` | Error states, empty states, edge cases (Checkpoint 1) | Build (core) | [`FAILURE_MATRIX.md`](weeks/week-05-error-empty-edge-cases/FAILURE_MATRIX.md) · [`error.tsx`](src/app/error.tsx) · [`loading.tsx`](src/app/chat/loading.tsx) · Sabotage tests | ✅ Completed |
 | **Week 6** | [`week-06-testing-pass/`](weeks/week-06-testing-pass/README.md) | `FE-09` | Testing pass | Build (polish) | [`ci.yml`](.github/workflows/ci.yml) · [`e2e/primary-flow.spec.ts`](e2e/primary-flow.spec.ts) · [`ChatInterface.states.test.tsx`](src/components/chat/ChatInterface.states.test.tsx) · [`AuthView.test.tsx`](src/features/auth/AuthView.test.tsx) | ✅ Completed |
 | **Week 6** | [`week-06-buttons-with-a-brain/`](weeks/week-06-buttons-with-a-brain/README.md) | `FE-AA1` | Buttons with a Brain (Motion & State) | Build+ | [`/buttons`](src/app/buttons/page.tsx) · [`StatefulButton.tsx`](src/components/motion/StatefulButton.tsx) · [`ButtonsDemo.tsx`](src/components/motion/ButtonsDemo.tsx) | ✅ Completed |
+| **Week 7** | [`week-07-a11y-perf-audit/`](weeks/week-07-a11y-perf-audit/README.md) | `FE-10` | Accessibility & performance audit | Build (polish) | [`AUDIT.md`](AUDIT.md) · Skip link · AI `aria-live` · WCAG AA fixes | ✅ Fixes & `AUDIT.md` ready |
 
 ## Deployment (Vercel)
 
@@ -127,6 +128,7 @@ Defined in [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) with Zod schemas (`.desc
 ├── .env.example
 ├── .gitignore
 ├── AI_PROCESS.md
+├── AUDIT.md
 ├── CLAUDE.md
 ├── LICENSE
 ├── README.md
@@ -183,7 +185,8 @@ Defined in [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) with Zod schemas (`.desc
     ├── week-05-error-empty-edge-cases/
     ├── week-05-tools-structured-ui/
     ├── week-06-buttons-with-a-brain/
-    └── week-06-testing-pass/
+    ├── week-06-testing-pass/
+    └── week-07-a11y-perf-audit/
 ```
 
 > The FE-03 settings form comparison branches (`feat/settings-vague` and `feat/settings-structured`) remain separate for direct review.

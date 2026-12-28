@@ -14,3 +14,4 @@ This directory organizes every internship week and assignment in the **FlyRank A
 | [week-05-error-empty-edge-cases/](week-05-error-empty-edge-cases/README.md) | `FE-08` | Error states, empty states, edge cases (Checkpoint 1) | Build (core) | ✅ Completed |
 | [week-06-testing-pass/](week-06-testing-pass/README.md) | `FE-09` | Testing pass (Vitest, RTL, Playwright, CI) | Build (polish) | ✅ Completed |
 | [week-06-buttons-with-a-brain/](week-06-buttons-with-a-brain/README.md) | `FE-AA1` | Buttons with a Brain (Motion & State) | Build+ | ✅ Completed |
+| [week-07-a11y-perf-audit/](week-07-a11y-perf-audit/README.md) | `FE-10` | Accessibility & performance audit | Build (polish) | ✅ Fixes & `AUDIT.md` ready |
