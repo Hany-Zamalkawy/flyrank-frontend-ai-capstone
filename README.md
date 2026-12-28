@@ -19,6 +19,7 @@ All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping t
 | **Week 6** | [`week-06-testing-pass/`](weeks/week-06-testing-pass/README.md) | `FE-09` | Testing pass | Build (polish) | [`ci.yml`](.github/workflows/ci.yml) · [`e2e/primary-flow.spec.ts`](e2e/primary-flow.spec.ts) · [`ChatInterface.states.test.tsx`](src/components/chat/ChatInterface.states.test.tsx) · [`AuthView.test.tsx`](src/features/auth/AuthView.test.tsx) | ✅ Completed |
 | **Week 6** | [`week-06-buttons-with-a-brain/`](weeks/week-06-buttons-with-a-brain/README.md) | `FE-AA1` | Buttons with a Brain (Motion & State) | Build+ | [`/buttons`](src/app/buttons/page.tsx) · [`StatefulButton.tsx`](src/components/motion/StatefulButton.tsx) · [`ButtonsDemo.tsx`](src/components/motion/ButtonsDemo.tsx) | ✅ Completed |
 | **Week 7** | [`week-07-a11y-perf-audit/`](weeks/week-07-a11y-perf-audit/README.md) | `FE-10` | Accessibility & performance audit | Build (polish) | [`AUDIT.md`](AUDIT.md) · Skip link · AI `aria-live` · WCAG AA fixes | ✅ Fixes & `AUDIT.md` ready |
+| **Week 7** | [`week-07-3d-web-experience/`](weeks/week-07-3d-web-experience/README.md) | `FE-AA2` | Interactive 3D Book Configurator | Build+ | [`/3d`](src/app/3d/page.tsx) · [`BookScene3D.tsx`](src/components/three/BookScene3D.tsx) · [`BookViewerExperience.tsx`](src/components/three/BookViewerExperience.tsx) | ✅ Completed |
 
 ## Deployment (Vercel)
 
@@ -186,6 +187,7 @@ Defined in [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) with Zod schemas (`.desc
     ├── week-05-tools-structured-ui/
     ├── week-06-buttons-with-a-brain/
     ├── week-06-testing-pass/
+    ├── week-07-3d-web-experience/
     └── week-07-a11y-perf-audit/
 ```
 
