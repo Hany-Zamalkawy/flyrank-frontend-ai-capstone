@@ -10,3 +10,4 @@ This directory organizes every internship week and assignment in the **FlyRank A
 | [week-03-deployed-skeleton/](week-03-deployed-skeleton/README.md) | `FE-04` | Capstone skeleton, deployed | Foundations | 🟡 Ready for Vercel URL |
 | [week-04-streaming-chat/](week-04-streaming-chat/README.md) | `FE-06` | Streaming AI chat interface | Build (core) | ✅ Completed |
 | [week-04-accessible-components/](week-04-accessible-components/README.md) | `FE-05` | Accessible component fundamentals | Foundations | ✅ Completed |
+| [week-05-tools-structured-ui/](week-05-tools-structured-ui/README.md) | `FE-07` | Tool results and structured output in UI | Build (core) | ✅ Completed |

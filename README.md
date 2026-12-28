@@ -14,6 +14,7 @@ All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping t
 | **Week 3** | [`week-03-deployed-skeleton/`](weeks/week-03-deployed-skeleton/README.md) | `FE-04` | Capstone skeleton, deployed | Foundations | Routes: `/`, `/books`, `/books/[id]`, `/favorites`, `/auth`, `/settings`, `/health`, `/api/health` · [`.env.example`](.env.example) · Design tokens in [`src/app/globals.css`](src/app/globals.css) | 🟡 Ready for Vercel connect |
 | **Week 4** | [`week-04-streaming-chat/`](weeks/week-04-streaming-chat/README.md) | `FE-06` | Streaming AI chat interface | Build (core) | [`/chat`](src/app/chat/page.tsx) · [`POST /api/chat`](src/app/api/chat/route.ts) · [`src/lib/ai/config.ts`](src/lib/ai/config.ts) · [`ChatInterface.tsx`](src/components/chat/ChatInterface.tsx) | ✅ Completed |
 | **Week 4** | [`week-04-accessible-components/`](weeks/week-04-accessible-components/README.md) | `FE-05` | Accessible component fundamentals | Foundations | [`playground/`](playground/) · [`playground/NOTES.md`](playground/NOTES.md) · [`/playground`](src/app/playground/page.tsx) | ✅ Completed |
+| **Week 5** | [`week-05-tools-structured-ui/`](weeks/week-05-tools-structured-ui/README.md) | `FE-07` | Tool results and structured output in UI | Build (core) | [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) · [`ToolResultCard.tsx`](src/components/chat/ToolResultCard.tsx) · Live at [`/chat`](src/app/chat/page.tsx) | ✅ Completed |
 
 ## Deployment (Vercel)
 
@@ -67,6 +68,46 @@ npm run typecheck   # TypeScript strict type checking
 npm test            # Run Vitest unit & component tests
 npm run build       # Production Next.js build
 ```
+
+## AI Tool Contracts (`FE-07`)
+
+Defined in [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) with Zod schemas (`.describe()` on every field) and rendered through all four states (`input-streaming`, `input-available`, `output-available`, `output-error`) by [`ToolResultCard.tsx`](src/components/chat/ToolResultCard.tsx).
+
+### 1. `searchBooksCatalog`
+- **Input Schema (Zod):**
+  - `query`: `string` (trimmed, `min: 2`, `max: 100`) — Topic, title, or author to search.
+  - `limit`: `number` (int, `min: 1`, `max: 6`, default `4`) — Maximum books returned.
+- **Return Shape (`SearchBooksOutput`):**
+  ```ts
+  {
+    query: string;
+    source: "open-library" | "fallback-catalog";
+    totalReturned: number;
+    books: Book[];
+    decadeBreakdown: Array<{ label: string; count: number }>;
+  }
+  ```
+- **Error Trigger (for review):** Queries containing `simulate-error`, `trigger-error`, or `tool error` throw a descriptive timeout error rendered via the `output-error` recovery card.
+
+### 2. `buildReadingPlan`
+- **Input Schema (Zod):**
+  - `goal`: `string` (trimmed, `min: 2`, `max: 120`) — Learning goal or topic.
+  - `weeks`: `number` (int, `min: 2`, `max: 6`, default `4`) — Number of weekly milestones.
+- **Return Shape (`BuildReadingPlanOutput`):**
+  ```ts
+  {
+    goal: string;
+    totalWeeks: number;
+    totalHours: number;
+    items: Array<{
+      week: number;
+      title: string;
+      author: string;
+      focus: string;
+      estimatedHours: number;
+    }>;
+  }
+  ```
 
 ## AI-Assisted Workflow & Conventions
 
@@ -134,7 +175,8 @@ npm run build       # Production Next.js build
     ├── week-02-workflow-drill/
     ├── week-03-deployed-skeleton/
     ├── week-04-accessible-components/
-    └── week-04-streaming-chat/
+    ├── week-04-streaming-chat/
+    └── week-05-tools-structured-ui/
 ```
 
 > The FE-03 settings form comparison branches (`feat/settings-vague` and `feat/settings-structured`) remain separate for direct review.
