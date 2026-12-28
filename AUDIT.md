@@ -41,4 +41,4 @@ npx lighthouse https://YOUR-PREVIEW-URL.vercel.app/chat --form-factor=mobile --v
 > **Bundle Snapshot (from `next build`):** Shared First Load JS is `103 kB`; static routes (`/`, `/settings`, `/health`, `/books/[id]`) are `173 B` route-level JS, `/buttons` is `4.83 kB`, `/playground` is `3.75 kB`, `/books` is `4.46 kB`, and `/chat` (streaming AI SDK + tools + charts) is `31.9 kB`.
 
 ## Screenshots
-Attach your before/after Lighthouse mobile and WAVE screenshots inside `weeks/week-07-a11y-perf-audit/screenshots/` when submitting.
+Attach your before/after Lighthouse mobile and WAVE screenshots inside `weeks/week-07/screenshots/` when submitting.

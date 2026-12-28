@@ -1,47 +1,39 @@
 # BookShelf — FlyRank AI Frontend AI Engineering Capstone
 
-**BookShelf** is a production-ready Next.js 15 & TypeScript capstone application combining an **MVVM book discovery app**, a **streaming AI Reading Concierge with Zod-typed generative UI tools**, **hand-built W3C APG accessible widgets**, a **compositor-only motion button system**, a **lazy-loaded Three.js 3D book configurator**, and a **custom GLSL aurora shader hero**.
+**BookShelf** is a production-ready Next.js 15 & TypeScript AI capstone application combining an **MVVM book discovery & reading list app**, a **streaming AI Reading Concierge with Zod-typed generative UI tools**, **hand-built W3C APG accessible widgets**, a **compositor-only motion button system**, a **lazy-loaded Three.js 3D book configurator**, and a **custom GLSL aurora shader hero**.
 
-- **Production URL:** _Add your live `https://*.vercel.app` URL after promoting in Vercel._
+- **Production URL:** _Deploy `main` on Vercel and paste your live `https://*.vercel.app` URL here._
 - **Repository:** https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone
-- **CI Status:** GitHub Actions (`.github/workflows/ci.yml`) runs `typecheck`, `Vitest` (52 tests), `next build`, and `Playwright Chromium E2E` on every push to `main`.
+- **Final Capstone Entry:** [`CAPSTONE.md`](CAPSTONE.md) *(Project Brief, Testing Evidence, Deployment Checklist, Rollback Plan & Reflection)*
+- **CI Pipeline:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `typecheck`, `Vitest` (58 tests), `next build`, and `Playwright Chromium E2E` on every push to `main`.
 
 ---
 
-## Screenshots
+## Project Brief
 
-Capture final screenshots against your live production deployment under `docs/screenshots/`:
-
-| Screen | Route | What It Shows |
-| --- | --- | --- |
-| Capstone Hub & Shader Hero | `/` | Custom GLSL aurora hero (`u_time`, `u_resolution`, `u_mouse`) + route cards |
-| Streaming AI Chat & Tools | `/chat` | Token streaming, `ToolResultCard` 4 states, SVG charts, Stop & Retry |
-| 3D Book Configurator | `/3d` | Lazy-loaded Three.js hardcover viewer + material/cover controls |
-| Buttons with a Brain | `/buttons` | Shared `StatefulButton` system with 20% failure simulator |
-| Accessibility Playground | `/playground` | Hand-built Modal, Tabs, and Disclosure |
+Engineers and self-directed learners often accumulate disconnected book recommendations without a structured path to act on them. **BookShelf** solves this by pairing an Open Library discovery feed and personal reading list with a streaming AI Reading Concierge that executes Zod-validated server tools to render interactive book cards, publication-decade charts, and multi-week study roadmaps—backed by accessible UI fundamentals, sabotage-tested error recovery, automated tests, and production rate limiting.
 
 ---
 
-## Getting Started (Clone & Run)
+## Getting Started (Clone & Run in < 2 Minutes)
 
-**Prerequisites:** Node.js LTS (`v22+` / `v24.11.0` verified), npm (`11+`), Git.
+**Prerequisites:** Node.js LTS (`v22+` / verified on `v24.11.0`), npm (`11+`), Git.
 
 ```bash
 git clone https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone.git
 cd flyrank-frontend-ai-capstone
 cp .env.example .env.local
-npm install
-npm run dev
+npm install && npm run dev
 ```
 
-Open `http://localhost:3000`. **Zero API keys are required** to run the full application locally — Open Library falls back cleanly to a curated catalog, and `/api/chat` falls back to a real token-by-token demo stream with full tool lifecycle events when `ANTHROPIC_API_KEY` is unset.
+Open `http://localhost:3000`. **Zero API keys are required** to run every feature locally: Open Library degrades cleanly to a curated engineering catalog, and `/api/chat` runs a real token-by-token demo stream with full tool lifecycle events when `ANTHROPIC_API_KEY` is not set.
 
 ### Available Scripts
 
 ```bash
 npm run dev         # Start local Next.js dev server
 npm run typecheck   # Strict TypeScript check (tsc --noEmit)
-npm test            # Run Vitest + React Testing Library suite
+npm test            # Run Vitest + React Testing Library suite (19 files, 58 tests)
 npm run test:e2e    # Run Playwright Chromium E2E primary-flow test
 npm run build       # Production Next.js build
 npm run start       # Serve production build locally
@@ -59,7 +51,7 @@ npm run start       # Serve production build locally
 | `ANTHROPIC_API_KEY` | **Server only** | No | _unset (demo stream)_ | Enables live Claude streaming via `@ai-sdk/anthropic` |
 | `ANTHROPIC_MODEL` | **Server only** | No | `claude-sonnet-4-20250514` | Overrides the Claude model ID without code edits |
 
-> Never prefix API keys with `NEXT_PUBLIC_`. Real secrets belong exclusively in `.env.local` (git-ignored) or Vercel Project Settings → Environment Variables.
+> Never prefix secrets with `NEXT_PUBLIC_`. Real keys belong only in `.env.local` (git-ignored) or Vercel Project Settings → Environment Variables.
 
 ---
 
@@ -70,7 +62,7 @@ flowchart LR
   subgraph Client["Browser (React 19 + Tailwind v4)"]
     Hero["ShaderHero (WebGL1 GLSL on /)"]
     ChatUI["ChatInterface (useChat + ToolResultCard)"]
-    BooksUI["BookShelf MVVM (Discover / Favorites / Auth)"]
+    BooksUI["BookShelf MVVM (Discover / Detail / Favorites / Auth / Settings)"]
     A11y["Playground & StatefulButton"]
     ThreeD["BookScene3D (lazy next/dynamic)"]
   end
@@ -98,90 +90,82 @@ flowchart LR
   HealthAPI --> OpenLib
 ```
 
-### Route Map
+### Live Route Map
 
-| Route | Mode | Feature |
+| Route | Render Mode | Feature |
 | --- | --- | --- |
-| `/` | Server + WebGL Client Hero | Custom GLSL aurora shader hero & capstone screen hub |
-| `/chat` | Dynamic (`useChat`) | Streaming AI Reading Concierge, 4-state tools, Stop/Retry, sabotage tests |
-| `/api/chat` | Route Handler (`maxDuration = 30`) | Rate-limited, Zod-validated AI streaming endpoint |
-| `/books` | Client MVVM | Open Library discovery & search with offline fallback |
-| `/books/[id]` | Server Component | Dynamic detail placeholder for Phase 3 expansion |
-| `/favorites` | Protected Client MVVM | Per-user `localStorage` reading list (redirects to `/auth`) |
+| `/` | Server + WebGL Client Hero | Custom GLSL aurora shader hero (`u_time`, `u_resolution`, `u_mouse`) & capstone hub |
+| `/chat` | Dynamic (`useChat`) | Streaming AI Reading Concierge, 4-state tools, SVG charts, Stop/Retry, `?prompt=` handoff |
+| `/api/chat` | Route Handler (`maxDuration = 30`) | Per-IP rate-limited, Zod-validated AI streaming endpoint |
+| `/books` | Client MVVM | Open Library discovery & live search with offline curated fallback |
+| `/books/[id]` | Dynamic Server Component | Book details, key engineering takeaways, related picks, and AI Concierge handoff |
+| `/favorites` | Protected Client MVVM | Per-user `localStorage` reading list (redirects unauthenticated visitors to `/auth`) |
 | `/auth` | Client MVVM | Sign In / Register with Zod validation |
-| `/playground` | Client (zero UI libs) | Hand-built W3C APG `ModalDialog`, `Tabs`, and `Disclosure` |
-| `/buttons` | Client | `StatefulButton` compositor-only motion system & simulator |
-| `/3d` | Static + Lazy WebGL | Procedural Three.js Book Configurator (`3.43 kB` initial route JS) |
-| `/settings` | Server Component | Settings screen skeleton (Week 2 validated form on `feat/settings-structured`) |
-| `/health` & `/api/health` | Dynamic Server | Live upstream fetch status, latency, and route inventory |
-
----
-
-## Key Engineering Decisions & Trade-Offs
-
-1. **Production AI route hygiene (`POST /api/chat`):** Protects against trivial credit drain with a per-IP sliding-window rate limiter (`20 req / 60s` returning HTTP `429` + `Retry-After`), `maxDuration = 30`, message count/length caps (`30` messages, `4,000` chars/message, `24,000` combined chars returning HTTP `413`), and standard security headers (`nosniff`, `DENY`, `strict-origin-when-cross-origin`).
-   - *Trade-off:* The rate limiter uses an in-memory `Map` (zero extra infrastructure for a free-tier capstone). For multi-region production traffic, swap `src/lib/ai/rate-limit.ts` to Upstash Redis / Vercel KV.
-2. **Keyless demo streaming fallback:** Keeping a shared tool executor (`executeSearchBooksCatalog`, `executeBuildReadingPlan`) behind both live Claude (`streamText`) and the demo `createUIMessageStream` means reviewers can test token streaming, Stop/Resume, all four tool states, and error recovery immediately without provisioning paid keys.
-3. **Raw WebGL1 for `/` hero & lazy procedural Three.js for `/3d`:** Keeping Three.js off the landing route keeps `/` at `3.57 kB` route JS (`110 kB` First Load JS). Using procedural geometry + `CanvasTexture` on `/3d` removes multi-megabyte `.glb` downloads while capping DPR (`1.5` hero / `2.0` 3D) and honoring `prefers-reduced-motion`.
-4. **MVVM + Server/Client split:** Inspired by mentor Ishak's React session, separating `*Model`, `use*ViewModel`, and `*View` keeps validation and business rules directly unit-testable in Node/jsdom without mounting full pages.
+| `/settings` | Client Interactive | Zod-validated profile & notification settings form with `localStorage` persistence |
+| `/playground` | Client (zero UI libs) | Hand-built W3C APG `ModalDialog`, `Tabs`, and `Disclosure` + shadcn/ui notes |
+| `/buttons` | Client | `StatefulButton` compositor-only motion system (`Send` + `Save`) & outcome simulator |
+| `/3d` | Static + Lazy WebGL | Procedural Three.js Book Configurator (`3.43 kB` initial JS, 0 KB `.glb`, static fallback) |
+| `/health` & `/api/health` | Dynamic Server | Live upstream fetch status, latency, HTTP status, and route inventory |
 
 ---
 
 ## AI Tool Contracts (`FE-07`)
 
-Defined in [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) with Zod schemas (`.describe()` on every field) and rendered across all four states (`input-streaming`, `input-available`, `output-available`, `output-error`) by [`ToolResultCard.tsx`](src/components/chat/ToolResultCard.tsx).
+Defined in [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) with Zod schemas (`.describe()` on every field) and rendered across all four states (`input-streaming`, `input-available`, `output-available`, `output-error`) by [`ToolResultCard.tsx`](src/components/chat/ToolResultCard.tsx):
 
-### 1. `searchBooksCatalog`
-- **Input Schema:** `query: string (trimmed, 2–100 chars)`, `limit: int (1–6, default 4)`
-- **Output Shape (`SearchBooksOutput`):**
-  ```ts
-  { query: string; source: "open-library" | "fallback-catalog"; totalReturned: number; books: Book[]; decadeBreakdown: Array<{ label: string; count: number }> }
-  ```
-- **Error Trigger:** Queries containing `simulate-error`, `trigger-error`, or `tool error` throw a descriptive timeout error rendered via the `output-error` recovery card.
+1. **`searchBooksCatalog`**
+   - **Input:** `{ query: string (2–100 chars), limit: int (1–6, default 4) }`
+   - **Output:** `{ query, source: "open-library" | "fallback-catalog", totalReturned, books: Book[], decadeBreakdown: Array<{ label, count }> }`
+   - **Sabotage Trigger:** Queries containing `simulate-error`, `trigger-error`, or `tool error` throw a timeout error rendered via the `output-error` recovery card.
+2. **`buildReadingPlan`**
+   - **Input:** `{ goal: string (2–120 chars), weeks: int (2–6, default 4) }`
+   - **Output:** `{ goal, totalWeeks, totalHours, items: Array<{ week, title, author, focus, estimatedHours }> }`
 
-### 2. `buildReadingPlan`
-- **Input Schema:** `goal: string (trimmed, 2–120 chars)`, `weeks: int (2–6, default 4)`
-- **Output Shape (`BuildReadingPlanOutput`):**
-  ```ts
-  { goal: string; totalWeeks: number; totalHours: number; items: Array<{ week: number; title: string; author: string; focus: string; estimatedHours: number }> }
-  ```
+---
+
+## Key Engineering Decisions, Limitations & Operations
+
+- **Production AI Hygiene (`POST /api/chat`):** Per-IP sliding-window rate limiter (`20 req / 60s` → HTTP `429` + `Retry-After`), `maxDuration = 30`, message/char caps (`30` messages, `4,000` chars/msg, `24,000` combined → HTTP `413`), and strict security headers (`nosniff`, `DENY`, `strict-origin-when-cross-origin`, `poweredByHeader: false`).
+- **Safe Failure & Rollback:** `error.tsx` / `chat/error.tsx` / `global-error.tsx` boundaries, layout-matched `loading.tsx` skeletons, mid-stream & 429 recovery cards with single-message `regenerate()`, `/api/health` monitoring, and 1-click Vercel rollback (or `git revert` on `main`).
+- **Known Limitations:** Persistence uses browser `localStorage` and rate limiting uses an in-memory `Map` so the capstone runs with zero external credentials; scaling to multi-region multi-device production would swap services to Postgres/Supabase and Upstash Redis.
 
 ---
 
 ## How AI Tools Built This (Specifics, Not Platitudes)
 
-AI coding assistants (Cursor & Antigravity/Claude workflow) accelerated scaffolding across every week, guided by explicit rules in [`CLAUDE.md`](CLAUDE.md) (established after the Week 2 vague-vs-structured drill in [`WORKFLOW.md`](WORKFLOW.md)). Concrete places where **human review and automated tests caught AI mistakes**:
+AI coding assistants accelerated scaffolding across all 8 weeks under strict reviewable rules in [`CLAUDE.md`](CLAUDE.md) (derived from [`WORKFLOW.md`](WORKFLOW.md)). Real mistakes caught and fixed through human review and automated tests:
 
-1. **Weak form validation (`FE-03`):** First-draft vague prompt output used `if (!name)` (passed `"   "`), `/^\S+@\S+$/` (passed `"foo@bar"`), and `website.startsWith("http")` (passed `"http://"`). Refactored into a shared Zod schema with `.trim()` and `new URL()` protocol allow-listing.
-2. **Broken shadcn/ui registry imports (`FE-05`):** Running `npx shadcn@latest add dialog tabs` emitted `import { cn } from "cn"` instead of `@/lib/utils` and omitted `@/components/ui/button` and utility peer packages. Fixed imports and verified via `tsc --noEmit`.
-3. **Broken `ModalDialog` Tab trap (`FE-05`):** The initial focus-trap visibility filter used `el.offsetParent !== null`, which returns `null` inside `position: fixed` overlays and jsdom — trapping focus solely on the close button. Caught by `playground/accessible-components.test.tsx` and replaced with `getComputedStyle` visibility checks.
-4. **Domain naming & Next.js `Suspense` boundary (React Session):** Renamed leftover generic `getMoviesOrBooksByQuery` to `getBooksByQuery` and wrapped `HomeView` in `<Suspense>` so `useSearchParams()` prerenders cleanly. See [`AI_PROCESS.md`](AI_PROCESS.md).
-5. **AI-specific accessibility & contrast (`FE-10`):** Added missing skip link, `<footer>` landmark, `aria-atomic="false"` + `aria-relevant="additions text"` on the streaming log, `Escape` shortcut for Stop, and upgraded `text-slate-400` labels to `text-slate-600` for WCAG AA contrast. See [`AUDIT.md`](AUDIT.md).
+1. **Weak form validation (`FE-03`):** Vague first-draft output accepted `"   "` names, `"foo@bar"` emails, and `"http://"` URLs — replaced with a shared Zod schema using `.trim()` and `new URL()` protocol allow-listing.
+2. **Broken `shadcn/ui` generated imports (`FE-05`):** Registry output emitted `import { cn } from "cn"` instead of `@/lib/utils` and omitted `button` + peer packages — caught immediately on inspection and fixed.
+3. **Broken `ModalDialog` focus trap (`FE-05`):** Checking `el.offsetParent !== null` broke inside `position: fixed` modals and jsdom, trapping `Tab` on only the close button — caught by `accessible-components.test.tsx` and fixed with `getComputedStyle`.
+4. **Domain naming & Next.js `Suspense` (`Session`):** Renamed `getMoviesOrBooksByQuery` → `getBooksByQuery` and wrapped `useSearchParams()` inside `<Suspense>` so static builds succeed cleanly (see [`AI_PROCESS.md`](AI_PROCESS.md)).
+5. **Audit & E2E regressions (`FE-10`, `Capstone`):** Added skip link, `<footer>`, AI `aria-atomic="false"` + `Escape` stop shortcut, WCAG AA contrast fixes (`AUDIT.md`), and caught an E2E hero-heading mismatch after shipping the Week 7 GLSL shader hero.
 
 ---
 
-## Weekly Assignments Tracker
+## Complete 8-Week Curriculum Map (`weeks/`)
 
-All weekly deliverables are indexed under [`weeks/`](weeks/README.md):
+Every week has a dedicated folder under [`weeks/`](weeks/README.md) mapping each assignment and its deliverables:
 
 | Week | Folder | Code | Assignment | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| **Week 1** | [`week-01-setup/`](weeks/week-01-setup/README.md) | `FE-01` | Environment and AI toolchain | Setup | ✅ Completed |
-| **Week 2** | [`week-02-workflow-drill/`](weeks/week-02-workflow-drill/README.md) | `FE-03` | The AI-assisted workflow drill | Foundations | ✅ Completed |
-| **Session** | [`react-session-bookshelf/`](weeks/react-session-bookshelf/README.md) | `Session` | BookShelf — MVVM React App with AI | Applied Build | ✅ Completed |
-| **Week 3** | [`week-03-deployed-skeleton/`](weeks/week-03-deployed-skeleton/README.md) | `FE-04` | Capstone skeleton, deployed | Foundations | 🟡 Ready for Vercel URL |
-| **Week 4** | [`week-04-streaming-chat/`](weeks/week-04-streaming-chat/README.md) | `FE-06` | Streaming AI chat interface | Build (core) | ✅ Completed |
-| **Week 4** | [`week-04-accessible-components/`](weeks/week-04-accessible-components/README.md) | `FE-05` | Accessible component fundamentals | Foundations | ✅ Completed |
-| **Week 5** | [`week-05-tools-structured-ui/`](weeks/week-05-tools-structured-ui/README.md) | `FE-07` | Tool results and structured output in UI | Build (core) | ✅ Completed |
-| **Week 5** | [`week-05-error-empty-edge-cases/`](weeks/week-05-error-empty-edge-cases/README.md) | `FE-08` | Error states, empty states, edge cases (Checkpoint 1) | Build (core) | ✅ Completed |
-| **Week 6** | [`week-06-testing-pass/`](weeks/week-06-testing-pass/README.md) | `FE-09` | Testing pass (Vitest, RTL, Playwright, CI) | Build (polish) | ✅ Completed |
-| **Week 6** | [`week-06-buttons-with-a-brain/`](weeks/week-06-buttons-with-a-brain/README.md) | `FE-AA1` | Buttons with a Brain (Motion & State) | Build+ | ✅ Completed |
-| **Week 7** | [`week-07-a11y-perf-audit/`](weeks/week-07-a11y-perf-audit/README.md) | `FE-10` | Accessibility & performance audit | Build (polish) | ✅ Fixes & `AUDIT.md` ready |
-| **Week 7** | [`week-07-3d-web-experience/`](weeks/week-07-3d-web-experience/README.md) | `FE-AA2` | Interactive 3D Book Configurator | Build+ | ✅ Completed |
-| **Week 7** | [`week-07-shader-hero/`](weeks/week-07-shader-hero/README.md) | `Shader` | Custom GLSL Aurora Hero on `/` | Build+ | ✅ Completed |
-| **Week 8** | [`week-08-production-readme/`](weeks/week-08-production-readme/README.md) | `FE-11` | Production deployment & final README (Checkpoint 2) | Submit | ✅ Code & README ready |
+| **Week 1** | [`weeks/week-01/`](weeks/week-01/README.md) | `FE-01` | [Environment and AI toolchain](weeks/week-01/FE-01-environment-and-ai-toolchain.md) | Setup | ✅ Completed |
+| **Week 2** | [`weeks/week-02/`](weeks/week-02/README.md) | `FE-03` | [The AI-assisted workflow drill](weeks/week-02/FE-03-ai-workflow-drill.md) (`WORKFLOW.md` + 2 branches) | Foundations | ✅ Completed |
+| **Week 2** | [`weeks/week-02/`](weeks/week-02/README.md) | `Session` | [BookShelf MVVM React App with AI](weeks/week-02/SESSION-bookshelf-mvvm-react-app.md) (`AI_PROCESS.md`) | Applied Build | ✅ Completed |
+| **Week 3** | [`weeks/week-03/`](weeks/week-03/README.md) | `FE-04` | [Capstone skeleton, deployed](weeks/week-03/FE-04-capstone-skeleton-deployed.md) (`/health`, tokens, `.env.example`) | Foundations | ✅ Completed |
+| **Week 4** | [`weeks/week-04/`](weeks/week-04/README.md) | `FE-05` | [Accessible component fundamentals](weeks/week-04/FE-05-accessible-components.md) (`playground/` + `NOTES.md`) | Foundations | ✅ Completed |
+| **Week 4** | [`weeks/week-04/`](weeks/week-04/README.md) | `FE-06` | [Streaming AI chat interface](weeks/week-04/FE-06-streaming-ai-chat.md) (`/chat` + `/api/chat`) | Build (core) | ✅ Completed |
+| **Week 5** | [`weeks/week-05/`](weeks/week-05/README.md) | `FE-07` | [Tool results and structured output in UI](weeks/week-05/FE-07-tools-and-structured-ui.md) (4 states + SVG charts) | Build (core) | ✅ Completed |
+| **Week 5** | [`weeks/week-05/`](weeks/week-05/README.md) | `FE-08` | [Error states, empty states, edge cases](weeks/week-05/FE-08-error-empty-edge-cases.md) (Checkpoint 1 · [`FAILURE_MATRIX.md`](weeks/week-05/FAILURE_MATRIX.md)) | Build (core) | ✅ Completed |
+| **Week 6** | [`weeks/week-06/`](weeks/week-06/README.md) | `FE-09` | [Testing pass](weeks/week-06/FE-09-testing-pass.md) (Vitest, RTL, Playwright E2E, GitHub Actions CI) | Build (polish) | ✅ Completed |
+| **Week 6** | [`weeks/week-06/`](weeks/week-06/README.md) | `FE-AA1` | [Buttons with a Brain](weeks/week-06/FE-AA1-buttons-with-a-brain.md) (`/buttons` motion system) | Build+ | ✅ Completed |
+| **Week 7** | [`weeks/week-07/`](weeks/week-07/README.md) | `FE-10` | [Accessibility & performance audit](weeks/week-07/FE-10-a11y-and-performance-audit.md) ([`AUDIT.md`](AUDIT.md)) | Build (polish) | ✅ Completed |
+| **Week 7** | [`weeks/week-07/`](weeks/week-07/README.md) | `FE-AA2` | [Your First 3D Experience on the Web](weeks/week-07/FE-AA2-first-3d-web-experience.md) (`/3d` Book Configurator) | Build+ | ✅ Completed |
+| **Week 7** | [`weeks/week-07/`](weeks/week-07/README.md) | `Shader` | [Custom GLSL Aurora Hero](weeks/week-07/SHADER-glsl-aurora-hero.md) (fullscreen hero on `/`) | Build+ | ✅ Completed |
+| **Week 8** | [`weeks/week-08/`](weeks/week-08/README.md) | `FE-11` | [Production deployment & final README](weeks/week-08/FE-11-production-deployment-and-readme.md) (Checkpoint 2) | Submit | ✅ Completed |
+| **Week 8** | [`weeks/week-08/`](weeks/week-08/README.md) | `Capstone` | [Ship It — Final Production AI Product](weeks/week-08/CAPSTONE-ship-it-submission.md) ([`CAPSTONE.md`](CAPSTONE.md)) | Capstone | ✅ Completed |
 
-> Separate comparison branches from `FE-03` ([`feat/settings-vague`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-vague) and [`feat/settings-structured`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-structured)) remain preserved for review.
+> Separate FE-03 comparison branches ([`feat/settings-vague`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-vague) and [`feat/settings-structured`](https://github.com/Hany-Zamalkawy/flyrank-frontend-ai-capstone/tree/feat/settings-structured)) remain preserved for side-by-side review.
 
 ---
 
