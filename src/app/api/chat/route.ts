@@ -71,6 +71,23 @@ export async function POST(req: Request) {
     text: extractText(message),
   }));
 
+  const latestUserText =
+    [...normalizedMessages].reverse().find((m) => m.role === "user")?.text ?? "";
+
+  // Explicit sabotage hook so reviewers can verify HTTP 429 handling on demand
+  if (/(simulate[- ]?429|rate[- ]?limit\s+test)/i.test(latestUserText)) {
+    return NextResponse.json(
+      {
+        error:
+          "Rate limit reached (HTTP 429). Please wait a moment and retry your message.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": "5" },
+      }
+    );
+  }
+
   const apiKey = getAnthropicApiKey();
 
   // When no server-side API key is configured, stream a real token-by-token

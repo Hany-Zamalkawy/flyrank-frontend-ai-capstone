@@ -67,6 +67,7 @@ export function createDemoChatStreamResponse(
   const latest = userMessages[userMessages.length - 1]?.text.trim() ?? "";
   const lower = latest.toLowerCase();
   const isCodeOnly = /(code snippet|typescript snippet|config snippet)/i.test(lower);
+  const isMidStreamError = /(simulate[- ]?mid[- ]?stream|mid[- ]?stream\s+error)/i.test(lower);
   const useReadingPlan = /(plan|roadmap|schedule|week|study)/i.test(lower);
   const turnCount = userMessages.length;
 
@@ -74,6 +75,25 @@ export function createDemoChatStreamResponse(
     execute: async ({ writer }) => {
       await delay(300, abortSignal);
       if (abortSignal.aborted) return;
+
+      if (isMidStreamError) {
+        const textId = `demo-miderr-${Date.now()}`;
+        const partial =
+          "Starting your recommendation: first, take a look at **Clean Code** and ";
+        writer.write({ type: "text-start", id: textId });
+        for (const chunk of tokenizeIntoChunks(partial)) {
+          if (abortSignal.aborted) return;
+          writer.write({ type: "text-delta", id: textId, delta: chunk });
+          await delay(35, abortSignal);
+        }
+        writer.write({ type: "text-end", id: textId });
+        writer.write({
+          type: "error",
+          errorText:
+            "Stream interrupted mid-response (simulated connection drop). Your partial text is preserved — click Retry last message to recover.",
+        });
+        return;
+      }
 
       let commentary = "";
 
