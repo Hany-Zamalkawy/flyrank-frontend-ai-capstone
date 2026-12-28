@@ -16,6 +16,7 @@ All weekly tasks are organized under [`weeks/`](weeks/README.md) while keeping t
 | **Week 4** | [`week-04-accessible-components/`](weeks/week-04-accessible-components/README.md) | `FE-05` | Accessible component fundamentals | Foundations | [`playground/`](playground/) · [`playground/NOTES.md`](playground/NOTES.md) · [`/playground`](src/app/playground/page.tsx) | ✅ Completed |
 | **Week 5** | [`week-05-tools-structured-ui/`](weeks/week-05-tools-structured-ui/README.md) | `FE-07` | Tool results and structured output in UI | Build (core) | [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) · [`ToolResultCard.tsx`](src/components/chat/ToolResultCard.tsx) · Live at [`/chat`](src/app/chat/page.tsx) | ✅ Completed |
 | **Week 5** | [`week-05-error-empty-edge-cases/`](weeks/week-05-error-empty-edge-cases/README.md) | `FE-08` | Error states, empty states, edge cases (Checkpoint 1) | Build (core) | [`FAILURE_MATRIX.md`](weeks/week-05-error-empty-edge-cases/FAILURE_MATRIX.md) · [`error.tsx`](src/app/error.tsx) · [`loading.tsx`](src/app/chat/loading.tsx) · Sabotage tests | ✅ Completed |
+| **Week 6** | [`week-06-testing-pass/`](weeks/week-06-testing-pass/README.md) | `FE-09` | Testing pass | Build (polish) | [`ci.yml`](.github/workflows/ci.yml) · [`e2e/primary-flow.spec.ts`](e2e/primary-flow.spec.ts) · [`ChatInterface.states.test.tsx`](src/components/chat/ChatInterface.states.test.tsx) · [`AuthView.test.tsx`](src/features/auth/AuthView.test.tsx) | ✅ Completed |
 
 ## Deployment (Vercel)
 
@@ -67,6 +68,7 @@ Visit:
 ```bash
 npm run typecheck   # TypeScript strict type checking
 npm test            # Run Vitest unit & component tests
+npm run test:e2e    # Run Playwright E2E primary flow test
 npm run build       # Production Next.js build
 ```
 
@@ -178,7 +180,8 @@ Defined in [`src/lib/ai/tools.ts`](src/lib/ai/tools.ts) with Zod schemas (`.desc
     ├── week-04-accessible-components/
     ├── week-04-streaming-chat/
     ├── week-05-error-empty-edge-cases/
-    └── week-05-tools-structured-ui/
+    ├── week-05-tools-structured-ui/
+    └── week-06-testing-pass/
 ```
 
 > The FE-03 settings form comparison branches (`feat/settings-vague` and `feat/settings-structured`) remain separate for direct review.
