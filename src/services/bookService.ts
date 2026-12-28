@@ -1,6 +1,7 @@
+import { publicEnv } from "@/lib/env";
 import type { Book, OpenLibraryDoc, OpenLibrarySearchResponse } from "@/types/book";
 
-const OPEN_LIBRARY_SEARCH_URL = "https://openlibrary.org/search.json";
+const OPEN_LIBRARY_SEARCH_URL = `${publicEnv.booksApiUrl}/search.json`;
 const OPEN_LIBRARY_COVER_URL = "https://covers.openlibrary.org/b/id";
 
 export const FALLBACK_BOOKS: Book[] = [
